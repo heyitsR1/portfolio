@@ -125,7 +125,7 @@ function lit() {
   setTimeout(() => el.classList.remove('lit'), 2600);
 }
 
-/* phones: a back-to-top arrow where the thumb rests, shown once you've scrolled a screen down */
+/* phones: a back-to-top arrow bottom-right, under the thumb, shown once you've scrolled a screen down */
 function toTop() {
   const btn = document.createElement('button');
   btn.className = 'to-top';

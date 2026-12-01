@@ -332,15 +332,10 @@ def album_html(items):
         </div>
       </div>''' if figs else '''      <p class="album-empty reveal">Nothing here yet. Photos go in <span class="mono">assets/album</span>, captions in <span class="mono">album.json</span>, or use the desk.</p>'''
 
-    # "24 frames · 2020 — 2026", read off the dates rather than kept in sync by hand
-    years = sorted(d.split()[-1] for d in (it.get("date", "") for it in items) if d.split() and d.split()[-1].isdigit())
-    count = f"{len(items)} frames · {years[0]} — {years[-1]}" if years else f"{len(items)} frames"
-
     body = f'''    <header class="page-head">
       <div class="wrap-wide">
         <h1><span class="g">γ</span>album</h1>
-        <p>Mostly me. Desks, mirrors, mountains, the occasional gym. Roughly newest first.</p>
-        <p class="mono dim album-count">{count} · click any to open</p>
+        <p>i dont have many pictures but i like to cherish them</p>
       </div>
     </header>
 
