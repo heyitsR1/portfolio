@@ -173,7 +173,6 @@ def nav(active, up=""):
     <div class="nav-right">
 {a("index.html","home","α")}
 {a("projects.html","projects","π")}
-{a("blog.html","writing","β")}
 {a("album.html","album","γ")}
 {a("wall/","wall","ω")}
     </div>

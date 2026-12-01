@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   peek();
   form();
   lit();
+  toTop();
 });
 
 /* live time where I am */
@@ -122,4 +123,29 @@ function lit() {
   if (!el || !el.classList.contains('entry')) return;
   el.classList.add('in', 'lit');
   setTimeout(() => el.classList.remove('lit'), 2600);
+}
+
+/* phones: a back-to-top arrow where the thumb rests, shown once you've scrolled a screen down */
+function toTop() {
+  const btn = document.createElement('button');
+  btn.className = 'to-top';
+  btn.type = 'button';
+  btn.setAttribute('aria-label', 'back to top');
+  btn.textContent = '↑';
+  document.body.appendChild(btn);
+
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' });
+  });
+
+  let ticking = false;
+  const update = () => {
+    btn.classList.toggle('show', window.scrollY > window.innerHeight * 0.8);
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
 }
