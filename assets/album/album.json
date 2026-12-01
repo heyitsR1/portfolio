@@ -49,11 +49,11 @@
     "date": "nov 2025"
   },
   {
-    "file": "2026-library.jpg",
-    "tile": "",
-    "caption": "",
-    "alt": "A quiet library, bookshelves and round tables",
-    "date": ""
+    "file": "2024-12-red.jpg",
+    "tile": "big",
+    "caption": "loud sweater season",
+    "alt": "Head bowed against a red wall, patterned sweater",
+    "date": "dec 2024"
   },
   {
     "file": "2026-11-polaroid.jpg",
@@ -63,22 +63,267 @@
     "date": "nov 2026"
   },
   {
-    "file": "2026-11-friends-bw.jpg",
+    "file": "2025-03-painted-mirror.jpg",
     "tile": "",
     "caption": "",
-    "alt": "Black and white, friends crowding into the frame",
-    "date": "nov 2026"
+    "alt": "Selfie in a round mirror with a hand-painted frame",
+    "date": "mar 2025"
+  },
+  {
+    "file": "2025-07-shades.jpg",
+    "tile": "",
+    "caption": "",
+    "alt": "Lying sideways in sunglasses against embroidered Nepali cloth",
+    "date": "jul 2025"
+  },
+  {
+    "file": "2024-06-shades-bw.jpg",
+    "tile": "",
+    "caption": "",
+    "alt": "Black and white portrait in sunglasses",
+    "date": "jun 2024"
+  },
+  {
+    "file": "dark-portrait.jpg",
+    "tile": "",
+    "caption": "",
+    "alt": "Aarohan in near darkness, lit by one dim source",
+    "date": ""
+  },
+  {
+    "file": "2024-08-shadow.jpg",
+    "tile": "duo",
+    "caption": "",
+    "alt": "Portrait half-lost to shadow, 'I DON'T CARE' tee",
+    "date": "aug 2024"
+  },
+  {
+    "file": "2024-10-camera.jpg",
+    "tile": "duo",
+    "caption": "the other side of the lens",
+    "alt": "Aarohan behind a cinema camera on a tripod",
+    "date": "oct 2024"
+  },
+  {
+    "file": "2024-12-closeup.jpg",
+    "tile": "pan",
+    "caption": "date-stamped",
+    "alt": "Close crop of a face in low sun, film date stamp in the corner",
+    "date": "dec 2024"
+  },
+  {
+    "file": "2025-07-hackathon.jpg",
+    "tile": "pan",
+    "caption": "everyone's screen on",
+    "alt": "Friends crowded around a table of open laptops at night",
+    "date": "jul 2025"
+  },
+  {
+    "file": "2025-08-laptops.jpg",
+    "tile": "",
+    "caption": "",
+    "alt": "From behind, standing at a table of laptops",
+    "date": "aug 2025"
+  },
+  {
+    "file": "2024-05-laptop-night.jpg",
+    "tile": "",
+    "caption": "",
+    "alt": "On a laptop by a dark window",
+    "date": "may 2024"
+  },
+  {
+    "file": "2024-11-couch.jpg",
+    "tile": "",
+    "caption": "standup, with co-worker",
+    "alt": "Aarohan on a couch with a laptop and a sleeping dog",
+    "date": "nov 2024"
+  },
+  {
+    "file": "2024-02-vision-pro.jpg",
+    "tile": "",
+    "caption": "tried on the future",
+    "alt": "Aarohan wearing an Apple Vision Pro, half-smiling",
+    "date": "feb 2024"
+  },
+  {
+    "file": "2026-library.jpg",
+    "tile": "",
+    "caption": "",
+    "alt": "A quiet library, bookshelves and round tables",
+    "date": ""
+  },
+  {
+    "file": "2024-06-moon-lamp.jpg",
+    "tile": "",
+    "caption": "",
+    "alt": "A glowing moon lamp next to a monitor",
+    "date": "jun 2024"
+  },
+  {
+    "file": "2025-07-lamp.jpg",
+    "tile": "duo",
+    "caption": "",
+    "alt": "A round wall lamp glowing amber in a dark room",
+    "date": "jul 2025"
+  },
+  {
+    "file": "2025-07-sphere.jpg",
+    "tile": "duo",
+    "caption": "",
+    "alt": "A glass sphere catching a single highlight against black",
+    "date": "jul 2025"
+  },
+  {
+    "file": "game-clash.jpg",
+    "tile": "wide",
+    "caption": "",
+    "alt": "A Clash of Clans base",
+    "date": ""
+  },
+  {
+    "file": "game-laptop.jpg",
+    "tile": "t6",
+    "caption": "",
+    "alt": "A battle royale map on a laptop screen",
+    "date": ""
+  },
+  {
+    "file": "game-shooter.jpg",
+    "tile": "pan",
+    "caption": "",
+    "alt": "A mobile shooter, mid match",
+    "date": ""
+  },
+  {
+    "file": "2025-08-gym-lights.jpg",
+    "tile": "",
+    "caption": "",
+    "alt": "Aarohan from behind under the gym strip lights",
+    "date": "aug 2025"
+  },
+  {
+    "file": "2025-gym-video.jpg",
+    "tile": "",
+    "caption": "",
+    "alt": "Gym mirror selfie, mid bulk",
+    "date": ""
+  },
+  {
+    "file": "2025-07-gym-mirror.jpg",
+    "tile": "",
+    "caption": "",
+    "alt": "Gym mirror selfie between the squat racks",
+    "date": "jul 2025"
+  },
+  {
+    "file": "2025-turf.jpg",
+    "tile": "",
+    "caption": "",
+    "alt": "Boots up on green turf in a yellow room",
+    "date": ""
+  },
+  {
+    "file": "2024-12-pingpong.jpg",
+    "tile": "",
+    "caption": "serve",
+    "alt": "Mid-serve at a ping pong table, black and white",
+    "date": "dec 2024"
+  },
+  {
+    "file": "2025-11-nescafe.jpg",
+    "tile": "",
+    "caption": "fuel",
+    "alt": "A coffee tin standing on an office floor by a turf five-a-side pitch",
+    "date": "nov 2025"
+  },
+  {
+    "file": "2025-speedometer.jpg",
+    "tile": "duo",
+    "caption": "",
+    "alt": "A bike speedometer glowing at night",
+    "date": ""
+  },
+  {
+    "file": "2025-11-helmet.jpg",
+    "tile": "duo",
+    "caption": "",
+    "alt": "Helmet selfie on a narrow street",
+    "date": "nov 2025"
+  },
+  {
+    "file": "2024-10-hilltop.jpg",
+    "tile": "half",
+    "caption": "",
+    "alt": "Lying on a grassy hilltop, feet in frame",
+    "date": "oct 2024"
+  },
+  {
+    "file": "2024-10-sunset.jpg",
+    "tile": "half",
+    "caption": "",
+    "alt": "An orange sunset over rooftops",
+    "date": "oct 2024"
+  },
+  {
+    "file": "2025-08-himalaya.jpg",
+    "tile": "big",
+    "caption": "",
+    "alt": "Aarohan reaching toward a Himalayan peak through the clouds",
+    "date": "aug 2025"
+  },
+  {
+    "file": "2025-09-road.jpg",
+    "tile": "",
+    "caption": "",
+    "alt": "A dirt road climbing into pines, mountains behind",
+    "date": "sep 2025"
+  },
+  {
+    "file": "2024-10-trail.jpg",
+    "tile": "",
+    "caption": "",
+    "alt": "A rocky trail climbing into cloud",
+    "date": "oct 2024"
+  },
+  {
+    "file": "2024-06-hills.jpg",
+    "tile": "pan",
+    "caption": "",
+    "alt": "Green hills and a road sign under a big sky",
+    "date": "jun 2024"
+  },
+  {
+    "file": "2024-10-nighthike.jpg",
+    "tile": "",
+    "caption": "headlamps up the hill",
+    "alt": "Hikers strung out along a dark forest trail, headlamps on",
+    "date": "oct 2024"
+  },
+  {
+    "file": "2024-11-arch.jpg",
+    "tile": "",
+    "caption": "under the flags",
+    "alt": "Silhouettes under a leafy arch and prayer flags at dusk",
+    "date": "nov 2024"
+  },
+  {
+    "file": "2024-07-temple.jpg",
+    "tile": "",
+    "caption": "",
+    "alt": "A tiered pagoda seen past a shopfront awning and umbrellas",
+    "date": "jul 2024"
   },
   {
     "file": "2026-11-lawn.jpg",
-    "tile": "big",
+    "tile": "duo",
     "caption": "",
     "alt": "Lying on a sunny lawn, one shoe in the corner",
     "date": "nov 2026"
   },
   {
     "file": "2026-10-monastery.jpg",
-    "tile": "",
+    "tile": "duo",
     "caption": "",
     "alt": "Standing in front of a painted monastery",
     "date": "oct 2026"
@@ -89,6 +334,13 @@
     "caption": "",
     "alt": "An iced coffee and a blue lemonade on a wooden table",
     "date": "jun 2026"
+  },
+  {
+    "file": "2025-12-momos.jpg",
+    "tile": "",
+    "caption": "",
+    "alt": "A plate of green momos with achar",
+    "date": "dec 2025"
   },
   {
     "file": "2026-06-one-bowl.jpg",
@@ -105,111 +357,6 @@
     "date": "feb 2026"
   },
   {
-    "file": "2025-12-momos.jpg",
-    "tile": "",
-    "caption": "",
-    "alt": "A plate of green momos with achar",
-    "date": "dec 2025"
-  },
-  {
-    "file": "2025-speedometer.jpg",
-    "tile": "",
-    "caption": "",
-    "alt": "A bike speedometer glowing at night",
-    "date": ""
-  },
-  {
-    "file": "2025-11-nescafe.jpg",
-    "tile": "",
-    "caption": "fuel",
-    "alt": "A coffee tin standing on an office floor by a turf five-a-side pitch",
-    "date": "nov 2025"
-  },
-  {
-    "file": "2025-11-helmet.jpg",
-    "tile": "",
-    "caption": "",
-    "alt": "Helmet selfie on a narrow street",
-    "date": "nov 2025"
-  },
-  {
-    "file": "2025-09-road.jpg",
-    "tile": "",
-    "caption": "",
-    "alt": "A dirt road climbing into pines, mountains behind",
-    "date": "sep 2025"
-  },
-  {
-    "file": "2025-08-himalaya.jpg",
-    "tile": "",
-    "caption": "",
-    "alt": "Aarohan reaching toward a Himalayan peak through the clouds",
-    "date": "aug 2025"
-  },
-  {
-    "file": "2025-08-laptops.jpg",
-    "tile": "",
-    "caption": "",
-    "alt": "From behind, standing at a table of laptops",
-    "date": "aug 2025"
-  },
-  {
-    "file": "2025-08-gym-lights.jpg",
-    "tile": "duo",
-    "caption": "",
-    "alt": "Aarohan from behind under the gym strip lights",
-    "date": "aug 2025"
-  },
-  {
-    "file": "2025-07-shades.jpg",
-    "tile": "duo",
-    "caption": "",
-    "alt": "Lying sideways in sunglasses against embroidered Nepali cloth",
-    "date": "jul 2025"
-  },
-  {
-    "file": "2025-07-lamp.jpg",
-    "tile": "duo",
-    "caption": "",
-    "alt": "A round wall lamp glowing amber in a dark room",
-    "date": "jul 2025"
-  },
-  {
-    "file": "2025-gym-video.jpg",
-    "tile": "duo",
-    "caption": "",
-    "alt": "Gym mirror selfie, mid bulk",
-    "date": ""
-  },
-  {
-    "file": "2025-07-hackathon.jpg",
-    "tile": "pan",
-    "caption": "everyone's screen on",
-    "alt": "Friends crowded around a table of open laptops at night",
-    "date": "jul 2025"
-  },
-  {
-    "file": "2025-07-gym-mirror.jpg",
-    "tile": "",
-    "caption": "",
-    "alt": "Gym mirror selfie between the squat racks",
-    "date": "jul 2025"
-  },
-  {
-    "file": "2025-07-sphere.jpg",
-    "tile": "",
-    "caption": "",
-    "alt": "A glass sphere catching a single highlight against black",
-    "date": "jul 2025"
-  },
-  {
-    "file": "2025-03-painted-mirror.jpg",
-    "tile": "",
-    "caption": "",
-    "alt": "Selfie in a round mirror with a hand-painted frame",
-    "date": "mar 2025"
-  },
-  {
     "file": "2025-02-pot.jpg",
     "tile": "",
     "caption": "",
@@ -217,130 +364,11 @@
     "date": "feb 2025"
   },
   {
-    "file": "eternal-sunshine.jpg",
-    "tile": "",
-    "caption": "eternal sunshine",
-    "alt": "A film still playing on a laptop under a handwritten quote",
-    "date": ""
-  },
-  {
-    "file": "2025-turf.jpg",
+    "file": "2024-06-candies.jpg",
     "tile": "",
     "caption": "",
-    "alt": "Boots up on green turf in a yellow room",
-    "date": ""
-  },
-  {
-    "file": "2025-friends.jpg",
-    "tile": "half",
-    "caption": "the whole crew",
-    "alt": "Four friends piled together laughing, shot on flash",
-    "date": ""
-  },
-  {
-    "file": "game-shooter.jpg",
-    "tile": "half",
-    "caption": "",
-    "alt": "A mobile shooter, mid match",
-    "date": ""
-  },
-  {
-    "file": "game-clash.jpg",
-    "tile": "pan",
-    "caption": "",
-    "alt": "A Clash of Clans base",
-    "date": ""
-  },
-  {
-    "file": "game-laptop.jpg",
-    "tile": "big",
-    "caption": "",
-    "alt": "A battle royale map on a laptop screen",
-    "date": ""
-  },
-  {
-    "file": "2024-12-pingpong.jpg",
-    "tile": "",
-    "caption": "serve",
-    "alt": "Mid-serve at a ping pong table, black and white",
-    "date": "dec 2024"
-  },
-  {
-    "file": "dark-portrait.jpg",
-    "tile": "",
-    "caption": "",
-    "alt": "Aarohan in near darkness, lit by one dim source",
-    "date": ""
-  },
-  {
-    "file": "2024-12-closeup.jpg",
-    "tile": "pan",
-    "caption": "date-stamped",
-    "alt": "Close crop of a face in low sun, film date stamp in the corner",
-    "date": "dec 2024"
-  },
-  {
-    "file": "2024-12-red.jpg",
-    "tile": "duo",
-    "caption": "loud sweater season",
-    "alt": "Head bowed against a red wall, patterned sweater",
-    "date": "dec 2024"
-  },
-  {
-    "file": "2024-11-couch.jpg",
-    "tile": "duo",
-    "caption": "standup, with co-worker",
-    "alt": "Aarohan on a couch with a laptop and a sleeping dog",
-    "date": "nov 2024"
-  },
-  {
-    "file": "2024-11-sparkler.jpg",
-    "tile": "duo",
-    "caption": "tihar",
-    "alt": "Holding a lit sparkler against a string of festival lights",
-    "date": "nov 2024"
-  },
-  {
-    "file": "2024-11-arch.jpg",
-    "tile": "duo",
-    "caption": "under the flags",
-    "alt": "Silhouettes under a leafy arch and prayer flags at dusk",
-    "date": "nov 2024"
-  },
-  {
-    "file": "2024-10-sunset.jpg",
-    "tile": "half",
-    "caption": "",
-    "alt": "An orange sunset over rooftops",
-    "date": "oct 2024"
-  },
-  {
-    "file": "2024-10-hilltop.jpg",
-    "tile": "half",
-    "caption": "",
-    "alt": "Lying on a grassy hilltop, feet in frame",
-    "date": "oct 2024"
-  },
-  {
-    "file": "2024-10-trail.jpg",
-    "tile": "",
-    "caption": "",
-    "alt": "A rocky trail climbing into cloud",
-    "date": "oct 2024"
-  },
-  {
-    "file": "2024-10-nighthike.jpg",
-    "tile": "",
-    "caption": "headlamps up the hill",
-    "alt": "Hikers strung out along a dark forest trail, headlamps on",
-    "date": "oct 2024"
-  },
-  {
-    "file": "2024-10-camera.jpg",
-    "tile": "",
-    "caption": "the other side of the lens",
-    "alt": "Aarohan behind a cinema camera on a tripod",
-    "date": "oct 2024"
+    "alt": "A handful of wrapped green and blue candies",
+    "date": "jun 2024"
   },
   {
     "file": "2024-09-dog.jpg",
@@ -357,67 +385,32 @@
     "date": "sep 2024"
   },
   {
-    "file": "2024-08-shadow.jpg",
-    "tile": "",
-    "caption": "",
-    "alt": "Portrait half-lost to shadow, 'I DON'T CARE' tee",
-    "date": "aug 2024"
-  },
-  {
-    "file": "2024-07-temple.jpg",
-    "tile": "duo",
-    "caption": "",
-    "alt": "A tiered pagoda seen past a shopfront awning and umbrellas",
-    "date": "jul 2024"
-  },
-  {
-    "file": "2024-06-shades-bw.jpg",
-    "tile": "duo",
-    "caption": "",
-    "alt": "Black and white portrait in sunglasses",
-    "date": "jun 2024"
-  },
-  {
-    "file": "2024-06-hills.jpg",
-    "tile": "pan",
-    "caption": "",
-    "alt": "Green hills and a road sign under a big sky",
-    "date": "jun 2024"
-  },
-  {
     "file": "2024-06-goat.jpg",
-    "tile": "big",
+    "tile": "",
     "caption": "",
     "alt": "A black and white goat in the dark, flash on",
     "date": "jun 2024"
   },
   {
-    "file": "2024-06-moon-lamp.jpg",
-    "tile": "",
-    "caption": "",
-    "alt": "A glowing moon lamp next to a monitor",
-    "date": "jun 2024"
+    "file": "2025-friends.jpg",
+    "tile": "pan",
+    "caption": "the whole crew",
+    "alt": "Four friends piled together laughing, shot on flash",
+    "date": ""
   },
   {
-    "file": "2024-06-candies.jpg",
-    "tile": "",
-    "caption": "",
-    "alt": "A handful of wrapped green and blue candies",
-    "date": "jun 2024"
-  },
-  {
-    "file": "2024-05-laptop-night.jpg",
+    "file": "2024-11-sparkler.jpg",
     "tile": "duo",
-    "caption": "",
-    "alt": "On a laptop by a dark window",
-    "date": "may 2024"
+    "caption": "tihar",
+    "alt": "Holding a lit sparkler against a string of festival lights",
+    "date": "nov 2024"
   },
   {
-    "file": "2024-02-vision-pro.jpg",
+    "file": "eternal-sunshine.jpg",
     "tile": "duo",
-    "caption": "tried on the future",
-    "alt": "Aarohan wearing an Apple Vision Pro, half-smiling",
-    "date": "feb 2024"
+    "caption": "eternal sunshine",
+    "alt": "A film still playing on a laptop under a handwritten quote",
+    "date": ""
   },
   {
     "file": "childhood-psp.jpg",
