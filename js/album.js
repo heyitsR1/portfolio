@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
       src: img.dataset.full || img.src,
       alt: img.alt,
       cap: cap ? cap.textContent : '',
-      when: btn.querySelector('.when').textContent
+      when: btn.querySelector('.when')?.textContent || ''
     };
   });
 
