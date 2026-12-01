@@ -1,14 +1,21 @@
 // Serves the static site like Vercel did: exact paths (/projects.html stays /projects.html),
-// directory indexes (/ and /stuff/), the bare domain redirected to www, and http to https.
-const APEX = "aarohanniraula.com.np";
+// directory indexes (/ and /stuff/), every other hostname redirected to r1s.ing, and http to https.
+const HOST = "r1s.ing";
+// Old and alternate hostnames: 301 to the same path on r1s.ing.
+const REDIRECT_HOSTS = new Set(["www.r1s.ing", "aarohanniraula.com.np", "www.aarohanniraula.com.np"]);
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    // Bare domain -> www, and http -> https (Vercel did both; the zone doesn't force HTTPS).
+    // Old domain and www -> r1s.ing (permanent, so search engines move over), and http -> https.
     const local = url.hostname.endsWith(".workers.dev") || url.hostname === "localhost";
-    if (url.hostname === APEX || (url.protocol === "http:" && !local)) {
-      url.hostname = url.hostname === APEX ? `www.${APEX}` : url.hostname;
+    if (REDIRECT_HOSTS.has(url.hostname)) {
+      url.hostname = HOST;
+      url.protocol = "https:";
+      url.port = "";
+      return Response.redirect(url.toString(), 301);
+    }
+    if (url.protocol === "http:" && !local) {
       url.protocol = "https:";
       return Response.redirect(url.toString(), 308);
     }

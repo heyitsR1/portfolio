@@ -12,14 +12,15 @@
     // Exact paths only (Vercel didn't rewrite /x.html to /x); the worker adds directory indexes.
     "html_handling": "none",
     "not_found_handling": "none",
-    // The worker must see every request to redirect the bare domain to www.
+    // The worker must see every request to redirect old hostnames to r1s.ing.
     "run_worker_first": true
   },
-  // Worker Routes on the existing proxied DNS records (the old Vercel CNAME/A stay but are never reached:
-  // the worker answers everything from its assets). The worker redirects the apex to www.
-  // To switch to Workers Custom Domains: delete the apex and www DNS records in the dashboard, then use
-  // { "pattern": "www.aarohanniraula.com.np", "custom_domain": true } (and the same for the apex) instead.
+  // r1s.ing (and www) are Workers Custom Domains; the worker redirects www and the old domain to r1s.ing.
+  // The old domain keeps Worker Routes on its existing proxied DNS records (the old Vercel CNAME/A stay
+  // but are never reached) so its links keep working as redirects.
   "routes": [
+    { "pattern": "r1s.ing", "custom_domain": true },
+    { "pattern": "www.r1s.ing", "custom_domain": true },
     { "pattern": "www.aarohanniraula.com.np/*", "zone_name": "aarohanniraula.com.np" },
     { "pattern": "aarohanniraula.com.np/*", "zone_name": "aarohanniraula.com.np" }
   ]

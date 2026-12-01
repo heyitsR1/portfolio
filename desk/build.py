@@ -379,7 +379,7 @@ def write_sitemap(slugs):
     xml = open(path, encoding="utf-8").read()
     xml = re.sub(r"<url>\s*<loc>[^<]*/blog/[^<]+\.html</loc>.*?</url>\s*", "", xml, flags=re.S)
     entries = "".join(f'''<url>
-  <loc>https://www.aarohanniraula.com.np/blog/{s}.html</loc>
+  <loc>https://r1s.ing/blog/{s}.html</loc>
   <lastmod>{date.today().isoformat()}T00:00:00+00:00</lastmod>
   <priority>0.64</priority>
 </url>
