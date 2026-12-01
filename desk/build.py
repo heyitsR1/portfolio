@@ -175,6 +175,7 @@ def nav(active, up=""):
 {a("projects.html","projects","π")}
 {a("blog.html","writing","β")}
 {a("album.html","album","γ")}
+{a("wall/","wall","ω")}
     </div>
   </nav>'''
 
@@ -254,7 +255,6 @@ def blog_index_html(posts):
     body = f'''    <header class="page-head">
       <div class="wrap">
         <h1><span class="g">β</span>writing</h1>
-        <p>Notes, half-thoughts, and the occasional lesson. Mostly unfinished, like me.</p>
       </div>
     </header>
 
@@ -264,8 +264,7 @@ def blog_index_html(posts):
       </ul>
 
       <div class="after reveal">
-        more soon, probably &nbsp;·&nbsp;
-        <a href="https://www.youtube.com/@dev.aarohan" target="_blank" rel="noopener">build logs on youtube ↗</a>
+        <a href="https://www.youtube.com/@aarohanyt7374" target="_blank" rel="noopener">build logs on youtube ↗</a>
       </div>
     </section>'''
     return page("writing · r1", "Notes and half-thoughts by Aarohan (r1).", "writing", body,
@@ -358,14 +357,35 @@ def build():
     posts = load_posts()
     built = []
     for p in posts:
-        if p["draft"]:
-            continue
         out = os.path.join(ROOT, "blog", p["slug"] + ".html")
+        if p["draft"]:
+            # unpublished: take its page down too
+            if os.path.exists(out):
+                os.remove(out)
+            continue
         open(out, "w", encoding="utf-8").write(post_html(p))
         built.append(p["slug"])
     open(os.path.join(ROOT, "blog.html"), "w", encoding="utf-8").write(blog_index_html(posts))
     open(os.path.join(ROOT, "album.html"), "w", encoding="utf-8").write(album_html(load_album()))
+    write_sitemap(built)
     return built
+
+
+def write_sitemap(slugs):
+    """Keep the sitemap's blog entries in step with the published posts."""
+    path = os.path.join(ROOT, "sitemap.xml")
+    if not os.path.exists(path):
+        return
+    xml = open(path, encoding="utf-8").read()
+    xml = re.sub(r"<url>\s*<loc>[^<]*/blog/[^<]+\.html</loc>.*?</url>\s*", "", xml, flags=re.S)
+    entries = "".join(f'''<url>
+  <loc>https://www.aarohanniraula.com.np/blog/{s}.html</loc>
+  <lastmod>{date.today().isoformat()}T00:00:00+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+''' for s in slugs)
+    xml = xml.replace("</urlset>", entries + "</urlset>")
+    open(path, "w", encoding="utf-8").write(xml)
 
 
 if __name__ == "__main__":

@@ -36,7 +36,7 @@
     <header class="page-head">
       <div class="wrap-wide">
         <h1><span class="g">π</span>projects</h1>
-        <p>Things I've built. Some for class, some because a problem annoyed me, most at unreasonable hours. Newest first.</p>
+        <p>things I've built. random assimilation of artisanally hand crafted code and vcslop in no particular order.</p>
       </div>
     </header>
 
@@ -46,9 +46,9 @@
         <div>
           <h2>SikSak</h2>
           <div class="tags">ai · agents · fastapi · next.js</div>
-          <p>ChatGPT, Claude and the rest are great at getting things done. They're not built to make you better at anything. SikSak is an AI tutor optimised for learning: it plays mentor rather than assistant, keeps a memory of you to shape each session, and carries learning-specific tools that make it agentic instead of just chatty. There's a bit of special sauce in how it drills you, borrowed from how people prepared before AI existed.</p>
-          <p>Python and FastAPI on the back, Next.js on the front. In progress, and the project I think about most.</p>
-          <div class="bits">mentor persona · long-term memory · learning tools · agent loop</div>
+          <p>back when ai was just getting good,  i wanted a way to leverage LLMs without being overly reliant. SikSak was my attempt at an AI tutor optimized for learning: an LLM harness/app with guardrails that discourage handouts and promote critical thought. started out as handcrafted passion project that later devolved to slop factory of extra features, agentic flows, rag and whatever was trendy back then</p>
+          <p>.py, fastAPI, nextjs, rag, ai/ml</p>
+          <div class="bits">vibecoded slop</div>
           <div class="go">
             <a href="https://github.com/heyitsR1/siksak-ai_tutor" target="_blank" rel="noopener">github ↗</a>
           </div>
@@ -59,8 +59,8 @@
         <div>
           <h2>Claude Project Downloader</h2>
           <div class="tags">chrome extension · on the web store</div>
-          <p>Export the Claude.ai projects you already have access to: the knowledge-base files, the chats, or the whole project as one ZIP. PDFs and images come out untouched; formats that can't be read back losslessly get an honest choice instead of a silently broken file. Everything runs locally in your browser.</p>
-          <div class="bits">files · chats · zip · markdown conversion · local only</div>
+          <p>something i built cuz there was nothing out there that did the &quot;thing&quot; i needed to do. today it has like 10k users and makes me enough money to survive bachelor-ly. crazy how that works now.</p>
+          <div class="bits">vibecoded with care</div>
           <div class="go">
             <a href="https://github.com/heyitsR1/claude-project-downloader" target="_blank" rel="noopener">github ↗</a>
             <a href="https://chromewebstore.google.com/detail/claude-project-downloader/leinefcadopiegfdgjddoilofknckkgh" target="_blank" rel="noopener">web store ↗</a>
@@ -72,8 +72,8 @@
         <div>
           <h2>Mass Unfollow for Instagram</h2>
           <div class="tags">chrome extension · javascript</div>
-          <p>Reads your following and followers lists and sorts everyone into three tabs: not following you back, everyone you follow, and fans you could follow back. Tick who you like, fire, and it hands you a CSV of who it touched so you can undo your own mind. No password, no server, runs in your logged-in session. The README spends most of its length warning you that Instagram doesn't like this, because it doesn't.</p>
-          <div class="bits">bulk unfollow · follow back · csv export · rate caps</div>
+          <p>i needed it, i vibecoded it, i open sourced it, i made a video, people find the video, people use the tool, people happy, me happy</p>
+          <div class="bits">vibecoded for utility</div>
           <div class="go">
             <a href="https://github.com/heyitsR1/instagram-unfollowers" target="_blank" rel="noopener">github ↗</a>
           </div>
@@ -84,7 +84,7 @@
         <div>
           <h2>TrickleType</h2>
           <div class="tags">chrome extension · google docs</div>
-          <p>Types a draft you already have into a Google Doc at a human pace, over anywhere from one minute to four hours, instead of dropping the whole wall of text in at once. Paste, pick a duration, press start, and review it as it lands. Free, no account, and your text never leaves the browser.</p>
+          <p>thought i needed it, vibecoded it, abandoned it, <br>random day with extra claude tokens gave it a second life</p>
           <div class="go">
             <a href="https://github.com/heyitsR1/TrickleType" target="_blank" rel="noopener">github ↗</a>
           </div>
@@ -95,7 +95,7 @@
         <div>
           <h2>Poison bottle</h2>
           <div class="tags">python · a riddle</div>
-          <p>A senior engineer gave me this one: a thousand bottles of wine, one is poisoned, you have ten prisoners and one night. Find the bottle. The answer is binary, and this script simulates it, with flags for how many bottles, how many prisoners, and which bottle is the bad one. Runs straight from curl.</p>
+          <p>senior dev's puzzle i tried solving<br>proudfully hand written logic with llm assisted design<br>man i miss my internship</p>
           <div class="bits">curl -fsSL &lt;raw url&gt; | python3 - --bottles 512 --prisoners 9</div>
           <div class="go">
             <a href="https://github.com/heyitsR1/poison-bottle-simulation" target="_blank" rel="noopener">github ↗</a>
@@ -108,8 +108,8 @@
         <div>
           <h2>World Cup 2026 predictor</h2>
           <div class="tags">numerical methods · python · westcliff bsit 400</div>
-          <p>Who wins the 2026 World Cup? A logistic regression trained on 49,000 international matches going back to 1872, then ten thousand Monte Carlo simulations of the tournament. No scikit-learn: the linear algebra is an LU solver, the regression is gradient descent, the decision threshold comes out of a Newton-Raphson root finder, and the features are ELO ratings computed from scratch.</p>
-          <p>Run <span class="mono">main.py</span> and it prints the top ten championship probabilities and saves the plots. Final project for Numerical Methods, and the reason I now actually understand what a solver does.</p>
+          <p>just a random uni group project</p>
+          <p>sadly vibecoded due to time constraints</p>
           <div class="bits">lu decomposition · gradient descent · newton-raphson · elo · monte carlo</div>
           <div class="go">
             <a href="https://github.com/heyitsR1/world-cup-winner-predictor" target="_blank" rel="noopener">github ↗</a>
@@ -121,7 +121,7 @@
         <div>
           <h2>Spotify valence explorer</h2>
           <div class="tags">ml · recommender · streamlit</div>
-          <p>When you like a track, finding others with the same feel is tedious and playlist radios are biased by popularity. This app takes a song and returns the ones closest to it in audio-feature space: valence, energy, acousticness, tempo. A nearest-neighbour index over a Kaggle dataset, with radar and heatmap views to see why two songs sit together. No Spotify API on purpose, to keep the focus on the model.</p>
+          <p>idk why this is even here, fully vibecoded slop</p>
           <div class="bits">feature scaling · nearest neighbours · radar plots · eda notebooks</div>
           <div class="go">
             <a href="https://github.com/heyitsR1/SpotifySimilar" target="_blank" rel="noopener">github ↗</a>
@@ -133,7 +133,7 @@
         <div>
           <h2>Invisible</h2>
           <div class="tags">cloud · aws · wireguard</div>
-          <p>A personal VPN on WireGuard, provisioned on AWS EC2. Made because commercial VPNs were slow, and because I had just earned my <a class="u" href="https://cp.certmetrics.com/amazon/en/public/verify/credential/beead5d061894677b2270b5f7f5f80d6" target="_blank" rel="noopener">Solutions Architect Associate</a> and wanted to use it.</p>
+          <p>built this right after getting my AWS SAA-C03,  i like the architecture i built for it but most of the terraform is written by ai. worked very well as far as i remember</p>
           <div class="bits">free-tier friendly · fast · easy setup · zero logs</div>
           <div class="go">
             <a href="https://github.com/heyitsR1/Invisible-byAWS" target="_blank" rel="noopener">github ↗</a>
@@ -149,7 +149,7 @@
           <div>
             <h2>GlassWave</h2>
             <div class="tags">web · audio</div>
-            <p>A glassmorphic audio player for the browser: playback, playlists and a visualizer on top of the plain HTML5 audio element.</p>
+            <p>cool visualizer for a random uni course, v1 was hand written artisnal* code, then i got bored and claude went OVERboard with the css lol</p>
             <div class="go"><a href="https://github.com/heyitsR1/GlassWave" target="_blank" rel="noopener">github ↗</a></div>
           </div>
           <div class="shot"><img src="assets/Glasswave.png" alt="GlassWave screenshot" loading="lazy"></div>
@@ -159,7 +159,7 @@
           <div>
             <h2>Rhythmlizer</h2>
             <div class="tags">python · cs50p final</div>
-            <p>A music visualizer with six "elementals" that react to audio in real time.</p>
+            <p>cs50p final project, i would be more proud if i hadn't given up halfway during the project and let ai figure out the rest of it. still a little proud though, i did put in a lot of work to get the base visualizer and math working. then came ai and things got a little more chaotic</p>
             <div class="go">
               <a href="https://github.com/heyitsR1/rhymlizer" target="_blank" rel="noopener">github ↗</a>
               <a href="https://www.youtube.com/watch?v=ku2HHsIalDY&ab_channel=AarohanNiraula" target="_blank" rel="noopener">demo ↗</a>
@@ -172,7 +172,7 @@
           <div>
             <h2>Sabda <span class="g">शब्द</span></h2>
             <div class="tags">flask · cs50x final</div>
-            <p>A web-based word-guessing game. Clean interface, stubborn puzzles.</p>
+            <p>cs50 final project, pure handwritten slop, fuck it looks terrible , but godamn i wrote all that, simply not how shit works anymore</p>
             <div class="go">
               <a href="https://github.com/heyitsR1/sabda/tree/main/my_project" target="_blank" rel="noopener">github ↗</a>
               <a href="https://www.youtube.com/watch?v=S1t3s2EGOq4&ab_channel=AarohanNiraula" target="_blank" rel="noopener">demo ↗</a>
@@ -185,7 +185,7 @@
           <div>
             <h2>Chatty, the nice bot</h2>
             <div class="tags">c++ · anthropic api · tts</div>
-            <p>A conversation bot in C++ that talks to the Anthropic API and reads its replies out loud. Capstone for OOP210, so yes, there are classes.</p>
+            <p>idk why i thought making a cli chatbot in c++ was a good idea. it literally just calls anthropic's api , basically just the 'claude' terminal command wrapper lol</p>
             <div class="go"><a href="https://github.com/heyitsR1/chatty" target="_blank" rel="noopener">github ↗</a></div>
           </div>
           <div class="shot"><img src="assets/chatty.png" alt="Chatty screenshot" loading="lazy"></div>
@@ -195,7 +195,7 @@
           <div>
             <h2>Titanic Survivor</h2>
             <div class="tags">ml · streamlit</div>
-            <p>Would you have survived the Titanic? A small web app asks a few questions and lets a model guess.</p>
+            <p>the hello world of ml</p>
             <div class="go">
               <a href="https://github.com/heyitsR1/TitanicSurvivalPredictionApp" target="_blank" rel="noopener">github ↗</a>
               <a href="https://r1-titanic.streamlit.app/" target="_blank" rel="noopener">live ↗</a>
@@ -206,11 +206,11 @@
       </div>
 
       <div class="after reveal" style="margin: 3rem 0 5rem;">
-        <a href="stuff/">the full ledger, with users and money →</a>
+        <a href="stuff/">stuff</a>
         &nbsp;&nbsp;·&nbsp;&nbsp;
-        <a href="wall/">the wall: everything I've tried →</a>
+        <a href="wall/">wall</a>
         &nbsp;&nbsp;·&nbsp;&nbsp;
-        <a href="https://github.com/heyitsR1" target="_blank" rel="noopener">everything else on github ↗</a>
+        <a href="https://github.com/heyitsR1" target="_blank" rel="noopener">github</a>
       </div>
     </section>
   </main>

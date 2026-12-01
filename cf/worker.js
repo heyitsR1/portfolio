@@ -23,6 +23,11 @@ export default {
     if (url.pathname.endsWith("/")) {
       return env.ASSETS.fetch(new Request(new URL(`${url.pathname}index.html${url.search}`, url), request));
     }
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    // unpublished or removed posts go to the blog list instead of a dead page
+    if (res.status === 404 && /^\/blog\/[^/]+\.html$/.test(url.pathname)) {
+      return Response.redirect(new URL("/blog.html", url).toString(), 302);
+    }
+    return res;
   },
 };

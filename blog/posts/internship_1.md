@@ -2,7 +2,7 @@
 title: the internship
 date: 2025-11-11
 tags: career, reflection
-draft: false
+draft: true
 ---
 
 Day 1.

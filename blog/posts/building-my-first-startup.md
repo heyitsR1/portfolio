@@ -2,7 +2,7 @@
 title: Building my first startup
 date: 2025-01-05
 tags: web-dev, startup, learning
-draft: false
+draft: true
 ---
 
 Tailsgate is in the works.

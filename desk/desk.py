@@ -125,7 +125,7 @@ pre.log{font-family:var(--mono);font-size:.72rem;color:var(--ink-3);white-space:
         <span class="status" id="status"></span>
         <span style="flex:1"></span>
         <span class="status" id="words"></span>
-        <span class="btn" id="push">push to github ↑</span>
+        <span class="btn" id="push">push &amp; go live ↑</span>
       </div>
       <pre class="log" id="log" hidden></pre>
     </section>
@@ -139,7 +139,7 @@ pre.log{font-family:var(--mono);font-size:.72rem;color:var(--ink-3);white-space:
         <span class="status" id="astatus"></span>
       </div>
       <div class="album" id="grid"></div>
-      <div class="bar"><span class="btn" id="push2">push to github ↑</span><span class="status" id="pstatus"></span></div>
+      <div class="bar"><span class="btn" id="push2">push &amp; go live ↑</span><span class="status" id="pstatus"></span></div>
       <pre class="log" id="log2" hidden></pre>
     </section>
   </main>
@@ -305,9 +305,11 @@ class H(BaseHTTPRequestHandler):
 
             if path == "/api/push":
                 log = []
-                for cmd in (["git", "add", "-A", "blog", "blog.html", "album.html", "assets/album"],
+                for cmd in (["git", "add", "-A", "blog", "blog.html", "album.html", "assets/album", "sitemap.xml"],
                             ["git", "commit", "-m", f"desk: {date.today().isoformat()}"],
-                            ["git", "push"]):
+                            ["git", "push"],
+                            # the site is a Cloudflare Worker; a push alone does not make it live
+                            ["npx", "-y", "wrangler", "deploy"]):
                     code, out = run(cmd)
                     log.append("$ " + " ".join(cmd) + "\n" + out)
                     if code != 0 and not (cmd[1] == "commit" and "nothing to commit" in out):

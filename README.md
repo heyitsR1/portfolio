@@ -26,6 +26,14 @@ python3 desk/desk.py
 
 It opens the desk at http://127.0.0.1:8484. Write in markdown, save (⌘S), publish (⌘⏎), then push. Posts live in `blog/posts/*.md`, photos in `assets/album/`, and the static pages are rebuilt on every save. `python3 desk/build.py` does just the rebuild.
 
+## Rewriting the copy in place
+
+```
+python3 desk/write.py
+```
+
+It opens the real site at http://127.0.0.1:8485. Click any text and type your own words over it; the old words stay faded behind so you can match the length and feel. Drafts are kept in the browser; ⌘S writes them into the HTML. Light markup: `[link](url)`, `**bold**`, `*italic*`, `~~struck~~`. Check `git diff`, then push.
+
 ## Technologies Used
 
 *   HTML
