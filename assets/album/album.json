@@ -2,7 +2,7 @@
   {
     "file": "2026-01-shadows.jpg",
     "tile": "big",
-    "caption": "five shadows, one hill",
+    "caption": "we're nakama",
     "alt": "Five long shadows thrown across a dry hillside",
     "date": "jan 2026",
     "w": 1200,
@@ -29,7 +29,7 @@
   {
     "file": "2026-01-toycar.jpg",
     "tile": "pan",
-    "caption": "small fast things",
+    "caption": "vroom...",
     "alt": "A die-cast car with flame decals, shallow focus on a wooden desk",
     "date": "jan 2026",
     "w": 1600,
@@ -65,7 +65,7 @@
   {
     "file": "2026-library.jpg",
     "tile": "",
-    "caption": "",
+    "caption": "books",
     "alt": "A quiet library, bookshelves and round tables",
     "date": "",
     "w": 900,
@@ -83,7 +83,7 @@
   {
     "file": "2026-11-lawn.jpg",
     "tile": "big",
-    "caption": "",
+    "caption": "grass",
     "alt": "Lying on a sunny lawn, one shoe in the corner",
     "date": "nov 2026",
     "w": 1200,
@@ -92,7 +92,7 @@
   {
     "file": "2026-10-monastery.jpg",
     "tile": "",
-    "caption": "",
+    "caption": "🧘",
     "alt": "Standing in front of a painted monastery",
     "date": "oct 2026",
     "w": 1200,
@@ -110,7 +110,7 @@
   {
     "file": "2026-06-one-bowl.jpg",
     "tile": "",
-    "caption": "",
+    "caption": "i suck at this lol",
     "alt": "A painted bowl that says One Bowl One Life",
     "date": "jun 2026",
     "w": 1200,
@@ -128,7 +128,7 @@
   {
     "file": "2025-12-momos.jpg",
     "tile": "",
-    "caption": "",
+    "caption": "vgmomo",
     "alt": "A plate of green momos with achar",
     "date": "dec 2025",
     "w": 1200,
@@ -137,7 +137,7 @@
   {
     "file": "2025-speedometer.jpg",
     "tile": "",
-    "caption": "",
+    "caption": "🚳",
     "alt": "A bike speedometer glowing at night",
     "date": "",
     "w": 1200,
@@ -146,7 +146,7 @@
   {
     "file": "2025-11-nescafe.jpg",
     "tile": "",
-    "caption": "fuel",
+    "caption": "can",
     "alt": "A coffee tin standing on an office floor by a turf five-a-side pitch",
     "date": "nov 2025",
     "w": 506,
@@ -227,7 +227,7 @@
   {
     "file": "2025-07-hackathon.jpg",
     "tile": "pan",
-    "caption": "everyone's screen on",
+    "caption": "noobs",
     "alt": "Friends crowded around a table of open laptops at night",
     "date": "jul 2025",
     "w": 1600,
@@ -263,7 +263,7 @@
   {
     "file": "2025-02-pot.jpg",
     "tile": "",
-    "caption": "",
+    "caption": "👹",
     "alt": "A hand holding a glazed clay pot with a carved face",
     "date": "feb 2025",
     "w": 675,
@@ -272,7 +272,7 @@
   {
     "file": "eternal-sunshine.jpg",
     "tile": "",
-    "caption": "eternal sunshine",
+    "caption": "🎬",
     "alt": "A film still playing on a laptop under a handwritten quote",
     "date": "",
     "w": 748,
@@ -299,7 +299,7 @@
   {
     "file": "game-shooter.jpg",
     "tile": "half",
-    "caption": "",
+    "caption": "🔫",
     "alt": "A mobile shooter, mid match",
     "date": "",
     "w": 1600,
@@ -308,7 +308,7 @@
   {
     "file": "game-clash.jpg",
     "tile": "pan",
-    "caption": "",
+    "caption": "good ol' days",
     "alt": "A Clash of Clans base",
     "date": "",
     "w": 1600,
@@ -317,7 +317,7 @@
   {
     "file": "game-laptop.jpg",
     "tile": "big",
-    "caption": "",
+    "caption": "⛏️",
     "alt": "A battle royale map on a laptop screen",
     "date": "",
     "w": 1200,
@@ -344,7 +344,7 @@
   {
     "file": "2024-12-closeup.jpg",
     "tile": "pan",
-    "caption": "date-stamped",
+    "caption": "i see 👁️",
     "alt": "Close crop of a face in low sun, film date stamp in the corner",
     "date": "dec 2024",
     "w": 1200,
@@ -353,7 +353,7 @@
   {
     "file": "2024-12-red.jpg",
     "tile": "duo",
-    "caption": "loud sweater season",
+    "caption": "sweater season",
     "alt": "Head bowed against a red wall, patterned sweater",
     "date": "dec 2024",
     "w": 1200,
@@ -398,7 +398,7 @@
   {
     "file": "2024-10-hilltop.jpg",
     "tile": "half",
-    "caption": "",
+    "caption": "🍃",
     "alt": "Lying on a grassy hilltop, feet in frame",
     "date": "oct 2024",
     "w": 1600,
@@ -416,7 +416,7 @@
   {
     "file": "2024-10-nighthike.jpg",
     "tile": "",
-    "caption": "headlamps up the hill",
+    "caption": "bhooo 👻",
     "alt": "Hikers strung out along a dark forest trail, headlamps on",
     "date": "oct 2024",
     "w": 675,
@@ -425,7 +425,7 @@
   {
     "file": "2024-10-camera.jpg",
     "tile": "",
-    "caption": "the other side of the lens",
+    "caption": "larping",
     "alt": "Aarohan behind a cinema camera on a tripod",
     "date": "oct 2024",
     "w": 720,
@@ -479,7 +479,7 @@
   {
     "file": "2024-06-hills.jpg",
     "tile": "pan",
-    "caption": "",
+    "caption": "⚠️",
     "alt": "Green hills and a road sign under a big sky",
     "date": "jun 2024",
     "w": 1600,
@@ -488,7 +488,7 @@
   {
     "file": "2024-06-goat.jpg",
     "tile": "big",
-    "caption": "",
+    "caption": "🐐",
     "alt": "A black and white goat in the dark, flash on",
     "date": "jun 2024",
     "w": 1200,
@@ -497,7 +497,7 @@
   {
     "file": "2024-06-moon-lamp.jpg",
     "tile": "",
-    "caption": "",
+    "caption": "i dont play val tho",
     "alt": "A glowing moon lamp next to a monitor",
     "date": "jun 2024",
     "w": 1200,
@@ -506,7 +506,7 @@
   {
     "file": "2024-06-candies.jpg",
     "tile": "",
-    "caption": "",
+    "caption": "gai chocolate 🐮",
     "alt": "A handful of wrapped green and blue candies",
     "date": "jun 2024",
     "w": 1200,
@@ -515,7 +515,7 @@
   {
     "file": "2024-05-laptop-night.jpg",
     "tile": "duo",
-    "caption": "",
+    "caption": "ol work setup",
     "alt": "On a laptop by a dark window",
     "date": "may 2024",
     "w": 1200,
@@ -524,7 +524,7 @@
   {
     "file": "2024-02-vision-pro.jpg",
     "tile": "duo",
-    "caption": "tried on the future",
+    "caption": "tech reviewer pro max",
     "alt": "Aarohan wearing an Apple Vision Pro, half-smiling",
     "date": "feb 2024",
     "w": 731,
@@ -542,7 +542,7 @@
   {
     "file": "childhood-photo.jpg",
     "tile": "duo",
-    "caption": "the first one of me",
+    "caption": "prologue",
     "alt": "A hand holding an old print of a baby in a blue tub",
     "date": "way back",
     "w": 900,
