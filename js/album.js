@@ -8,12 +8,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const frames = shots.map(btn => {
     const img = btn.querySelector('img');
-    const cap = btn.querySelector('.cap');
+    const fig = btn.closest('figure') || btn;
+    const cap = fig.querySelector('.cap');
     return {
       src: img.dataset.full || img.src,
       alt: img.alt,
       cap: cap ? cap.textContent : '',
-      when: btn.querySelector('.when')?.textContent || ''
+      when: fig.querySelector('.when')?.textContent || ''
     };
   });
 

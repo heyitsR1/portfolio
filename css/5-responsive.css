@@ -117,3 +117,12 @@
 @media (max-width: 720px) and (prefers-reduced-motion: reduce) {
   .to-top { transition: none; }
 }
+
+/* scattered prints on phones: one per line, varying widths, drifting left and right */
+@media (max-width: 720px) {
+  .album.prints { grid-template-columns: 1fr; row-gap: 2.6rem; padding-top: 0.5rem; }
+  .album.prints figure { grid-row: auto; grid-column: 1; margin-top: 0; width: 82%; }
+  .album.prints figure.l { justify-self: start; }
+  .album.prints figure.r { justify-self: end; width: 74%; }
+  .album.prints figure.c { justify-self: center; width: 90%; }
+}

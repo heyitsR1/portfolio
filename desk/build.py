@@ -304,32 +304,66 @@ def narrow_promotions(items):
     return promote
 
 
+# Scattered prints: each row holds one to three photos at their natural shape,
+# placed on a 12-column grid with uneven widths, offsets and the odd tilt, like
+# prints laid out on a table. The pattern below repeats; the order is album.json's.
+PRINT_ROWS = [
+    [(1, 5, 0), (7, 4, 7)],                # (start column, width, drop in rem)
+    [(4, 6, 0)],
+    [(2, 4, 5), (8, 5, 0)],
+    [(1, 3, 2), (5, 3, 0), (9, 4, 6)],
+    [(7, 5, 0)],
+    [(1, 6, 0), (8, 4, 9)],
+    [(3, 4, 0), (8, 3, 4)],
+    [(2, 7, 0)],
+    [(1, 4, 6), (6, 3, 0), (10, 3, 3)],
+]
+TILTS = [0, -1.2, 0.8, 0, 1.4, -0.6, 0, -1.6, 0.5, 0, 1.1, -0.9]
+
+
+def print_slots(items):
+    """Yield (row, start, width, drop) for each item. Landscape photos get two
+    more columns when the row has room, and a row that can't fit them shrinks
+    to fewer prints so nothing overlaps."""
+    out, i, row, t = [], 0, 1, 0
+    while i < len(items):
+        tpl = PRINT_ROWS[t % len(PRINT_ROWS)]; t += 1
+        tpl = tpl[:len(items) - i]
+        placed, end = [], 0
+        for start, width, drop in tpl:
+            it = items[i + len(placed)]
+            wide = it.get("w", 3) / max(it.get("h", 4), 1) > 1.15
+            w = min(width + (3 if wide else 0), 13 - start)
+            if start <= end:
+                break
+            placed.append((row, start, w, drop)); end = start + w - 1
+        if not placed:
+            placed = [(row, 3, 8, 0)]
+        out += placed; i += len(placed); row += 1
+    return out
+
+
 def album_html(items):
-    """The grid is an editorial mosaic: tiles come in a handful of sizes, and the
-    bands they form always add up to 12 columns so nothing leaves a hole.
-    'tile' in album.json picks the size — blank is the plain 4:5 portrait."""
+    """The album as scattered prints (see PRINT_ROWS)."""
     figs = []
-    promote = narrow_promotions(items)
-    for i, it in enumerate(items):
+    for n, (it, (row, start, width, drop)) in enumerate(zip(items, print_slots(items))):
         cap = html.escape(it.get("caption", ""))
         when = html.escape(it.get("date", ""))
         alt = html.escape(it.get("alt") or it.get("caption") or "Aarohan", quote=True)
-        cls = " ".join(filter(None, ["reveal", html.escape(it.get("tile", "").strip()),
-                                     "sm-wide" if i in promote else ""]))
         label = html.escape("Open photo: " + (it.get("caption") or it.get("alt") or "Aarohan"), quote=True)
         meta = (f'\n            <span class="meta"><span class="cap">{cap}</span>'
                 f'<span class="when">{when}</span></span>') if (cap or when) else ""
-        figs.append(f'''        <figure class="{cls}">
+        tilt = TILTS[n % len(TILTS)]
+        side = ("l", "r", "c")[n % 3]
+        size = f' width="{it["w"]}" height="{it["h"]}"' if it.get("w") else ""
+        figs.append(f'''        <figure class="reveal print {side}" style="--row:{row};--c:{start};--s:{width};--dy:{drop}rem;--tilt:{tilt}deg">
           <button class="shot" type="button" aria-label="{label}">
-            <img src="assets/album/{html.escape(it["file"])}" alt="{alt}" loading="lazy" decoding="async">
-{meta}
-          </button>
+            <img src="assets/album/{html.escape(it["file"])}" alt="{alt}"{size} loading="lazy" decoding="async">
+          </button>{meta}
         </figure>''')
 
-    grid = f'''      <div class="album-wrap">
-        <div class="album">
+    grid = f'''      <div class="album prints">
 {chr(10).join(figs)}
-        </div>
       </div>''' if figs else '''      <p class="album-empty reveal">Nothing here yet. Photos go in <span class="mono">assets/album</span>, captions in <span class="mono">album.json</span>, or use the desk.</p>'''
 
     body = f'''    <header class="page-head">
