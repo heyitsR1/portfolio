@@ -1,0 +1,5 @@
+/* 07 · all — sunrise behind the ridge, sparks going up, the tag cycling, the altimeter */
+.dawn .horizon { bottom: 9%; }
+.dawn .horizon::after { display: none; }
+.ridge { z-index: 1; }
+body::before { display: none; }   /* the dawn already warms the bottom */

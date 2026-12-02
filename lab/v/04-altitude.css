@@ -1,0 +1,48 @@
+/* 04 · altitude — scrolling is the climb. kathmandu at the top, the summit at the footer. */
+.hero > .wrap:not(.hero-foot) { position: relative; z-index: 2; }
+.hero-foot { z-index: 2; }
+
+.ridge { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: 1; pointer-events: none; }
+.ridge svg { width: 100%; height: 100%; display: block; }
+.ridge path.fill { fill: #000; }
+.ridge path.line {
+  fill: none; stroke: rgba(235, 232, 224, 0.24); stroke-width: 1; vector-effect: non-scaling-stroke;
+}
+.ridge svg { clip-path: inset(0 100% 0 0); animation: draw 4.5s cubic-bezier(0.4, 0, 0.2, 1) 0.9s forwards; }
+@keyframes draw { to { clip-path: inset(0 0 0 0); } }
+@keyframes pop { to { opacity: 1; } }
+
+/* the altimeter */
+.alti {
+  position: fixed; left: max(1.2rem, env(safe-area-inset-left)); top: 50%; z-index: 41;
+  height: 42vh; transform: translateY(-50%);
+  font: 400 0.68rem var(--mono); letter-spacing: 0.04em; color: var(--ink-3);
+  pointer-events: none;
+  opacity: 0; animation: pop 1.2s ease 1.4s forwards;
+}
+.alti .track { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.alti .tick { position: absolute; left: 0; width: 5px; height: 1px; background: var(--line-2); }
+.alti .tick span { position: absolute; left: 12px; top: -0.55em; white-space: nowrap; opacity: 0; transition: opacity .5s; }
+.alti .tick.near span { opacity: 1; }
+.alti .tick.passed { background: var(--sun-dim); }
+.alti .me {
+  position: absolute; left: -3px; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%;
+  background: var(--sun); box-shadow: 0 0 12px rgba(244, 221, 23, 0.7);
+}
+.alti .read { position: absolute; left: 14px; margin-top: -0.7em; white-space: nowrap; color: var(--sun); }
+.alti .read i { font-style: normal; color: var(--ink-3); }
+.alti.summit .me { box-shadow: 0 0 22px 6px rgba(244, 221, 23, 0.6); }
+
+.hero-foot .clock i { font-style: normal; color: var(--ink-3); }
+
+@media (max-width: 720px) {
+  .alti { left: auto; right: max(0.9rem, env(safe-area-inset-right)); top: auto; bottom: 4.2rem; height: auto; transform: none; }
+  .alti .track, .alti .tick, .alti .me { display: none; }
+  .alti .read { position: static; margin: 0; }
+  .alti.top .read { opacity: 0; }   /* the hero clock already says 1,400 m */
+  .alti .read { transition: opacity .4s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ridge svg { clip-path: none; animation: none; }
+  .alti { opacity: 1; animation: none; }
+}

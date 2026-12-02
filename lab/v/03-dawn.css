@@ -1,0 +1,50 @@
+/* 03 · dawn — a sun comes up behind the hero, slowly, once */
+.hero > .wrap:not(.hero-foot) { position: relative; z-index: 2; }
+.hero-foot { z-index: 2; }
+.dawn { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+
+.dawn .sky {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 75% 50% at 50% 92%, rgba(244, 190, 40, 0.11), rgba(244, 120, 23, 0.04) 45%, transparent 72%);
+  opacity: 0; animation: sky-in 7s ease-out 0.4s forwards;
+}
+@keyframes sky-in { to { opacity: calc(1 - var(--p, 0)); } }
+
+/* everything below this line is "under the earth" */
+.dawn .horizon {
+  position: absolute; left: 0; right: 0; top: 0; bottom: 14%;
+  overflow: hidden;
+  transform: translateY(calc(var(--p, 0) * -18%));
+}
+.dawn .horizon::after {           /* the horizon itself, a hairline that brightens in the middle */
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(244, 221, 23, 0.35) 50%, transparent);
+}
+.dawn .sun {
+  position: absolute; left: 50%; bottom: 0;
+  width: 10vmin; height: 10vmin; margin-left: -5vmin; border-radius: 50%;
+  background: radial-gradient(circle, #fff3b8 0, #f4dd17 60%, #d9a90f 100%);
+  box-shadow: 0 0 30px 6px rgba(244, 221, 23, 0.28), 0 0 140px 50px rgba(244, 190, 23, 0.09);
+  opacity: 0.88;
+  transform: translateY(100%);
+  animation: sunrise 9s cubic-bezier(0.25, 0.1, 0.2, 1) 0.6s forwards;
+}
+@keyframes sunrise { to { transform: translateY(42%); } }
+
+.dawn .rays {
+  position: absolute; left: 50%; bottom: 0; width: 220vmax; height: 220vmax; margin: 0 0 -110vmax -110vmax;
+  background: repeating-conic-gradient(from 0deg, rgba(244, 221, 23, 0.045) 0 1.2deg, transparent 1.2deg 7deg);
+  -webkit-mask: radial-gradient(circle, #000 0, rgba(0,0,0,.5) 12%, transparent 32%);
+          mask: radial-gradient(circle, #000 0, rgba(0,0,0,.5) 12%, transparent 32%);
+  opacity: 0;
+  animation: rays-in 6s ease-out 3s forwards, spin 240s linear infinite;
+}
+@keyframes rays-in { to { opacity: 1; } }
+@keyframes spin { to { rotate: 360deg; } }
+
+.hero .dot { text-shadow: 0 0 22px rgba(244, 221, 23, 0.45); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dawn .sky, .dawn .rays { opacity: 1; animation: none; }
+  .dawn .sun { transform: translateY(42%); animation: none; }
+}
