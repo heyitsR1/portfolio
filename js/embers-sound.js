@@ -1,6 +1,6 @@
-/* r1 — the fire, heard. lofi, cozy, no files: soft wood crackles, embers that
+/* r1 — the fire, heard. quiet, ambient, no files: soft wood crackles, embers that
    sizzle up (one whenever a bright ember is born, panned to where it rose, more
-   while you scroll), and a quiet electric piano going round four chords.
+   while you scroll), and a slow warm pad underneath.
    off by default; browsers won't start audio before a click anyway. */
 
 /* the engine. works on any audio context, live or offline, so it can be rendered to a file. */
@@ -16,7 +16,7 @@ window.Campfire = function (ac, dest) {
   const comp = ac.createDynamicsCompressor();
   comp.threshold.value = -24; comp.ratio.value = 3; comp.attack.value = 0.01; comp.release.value = 0.3;
   const warm = ac.createBiquadFilter(); warm.type = 'lowpass'; warm.frequency.value = 5200; warm.Q.value = 0.4;
-  const master = ac.createGain(); master.gain.value = 3;
+  const master = ac.createGain(); master.gain.value = 0.45;   // background. it should be easy to forget it's on
   warm.connect(comp).connect(master).connect(dest);
 
   function panTo(node, pan) {
@@ -70,42 +70,37 @@ window.Campfire = function (ac, dest) {
   // the fire's warmth underneath: barely-there low noise
   const bed = ac.createBufferSource(); bed.buffer = noiseBuf; bed.loop = true;
   const bedF = ac.createBiquadFilter(); bedF.type = 'lowpass'; bedF.frequency.value = 220;
-  const bedG = ac.createGain(); bedG.gain.value = 0.035;
+  const bedG = ac.createGain(); bedG.gain.value = 0.045;
   bed.connect(bedF).connect(bedG).connect(warm); bed.start();
 
-  // the keys: an electric piano, lowpassed, with a little tremolo
-  const keysF = ac.createBiquadFilter(); keysF.type = 'lowpass'; keysF.frequency.value = 1000; keysF.Q.value = 0.5;
-  const trem = ac.createGain(); trem.gain.value = 0.85;
-  const tremL = ac.createOscillator(), tremD = ac.createGain();
-  tremL.frequency.value = 3.2; tremD.gain.value = 0.12; tremL.connect(tremD).connect(trem.gain); tremL.start();
-  const keys = ac.createGain(); keys.gain.value = 1;
-  keys.connect(keysF).connect(trem).connect(warm);
+  // the pad: a slow, warm wash under the fire. long swells, no rhythm, nothing to notice.
+  const tone = ac.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 650; tone.Q.value = 0.3;
+  const padG = ac.createGain(); padG.gain.value = 1;
+  padG.connect(tone).connect(warm);
 
   const n = (m) => 440 * Math.pow(2, (m - 69) / 12);
-  const CHORDS = [                 // Dm9 · G13 · Cmaj9 · Am9, soft voicings
-    [50, 53, 57, 60, 64],
-    [43, 53, 59, 64],
-    [48, 52, 55, 59, 62],
-    [45, 48, 55, 59, 64]
+  const CHORDS = [                 // open, consonant voicings drifting around D
+    [38, 45, 52, 54, 57],          // D  A  E  F#  A
+    [35, 42, 50, 54, 57],          // B  F# D  F#  A
+    [31, 38, 50, 55, 57],          // G  D  D  G   A
+    [33, 40, 49, 52, 57]           // A  E  C# E   A
   ];
-  const BAR = 6.4;                 // two slow bars per chord
+  const BAR = 12;                  // each chord swells in over seconds and overlaps the next
   function chord(t, i) {
     CHORDS[i % CHORDS.length].forEach((m, k) => {
-      const at = t + k * (0.035 + R() * 0.02);        // a lazy strum
-      const vel = (k === 0 ? 0.03 : 0.022) * (0.85 + R() * 0.3);
+      const vel = (k === 0 ? 0.016 : 0.011) * (0.8 + R() * 0.4);
+      const at = t + R() * 1.5;
       const g = ac.createGain();
       g.gain.setValueAtTime(0, at);
-      g.gain.linearRampToValueAtTime(vel, at + 0.012);
-      g.gain.exponentialRampToValueAtTime(vel * 0.35, at + 1.8);
-      g.gain.setValueAtTime(vel * 0.35, at + BAR - 0.9);
-      g.gain.exponentialRampToValueAtTime(0.0001, at + BAR + 0.6);
-      g.connect(keys);
-      const drift = (R() - 0.5) * 14;                  // a few cents off, like old tape
-      [[1, 1], [2, 0.12], [3.98, 0.03]].forEach(([mult, amp]) => {   // the tine
-        const o = ac.createOscillator(); o.frequency.value = n(m) * mult;
-        o.detune.setValueAtTime(drift, at); o.detune.linearRampToValueAtTime(drift + (R() - 0.5) * 8, at + BAR);
-        const a = ac.createGain(); a.gain.value = amp;
-        o.connect(a).connect(g); o.start(at); o.stop(at + BAR + 0.7);
+      g.gain.linearRampToValueAtTime(vel, at + 4 + R() * 2);
+      g.gain.setValueAtTime(vel, at + BAR - 1);
+      g.gain.linearRampToValueAtTime(0, at + BAR + 5);
+      g.connect(padG);
+      [['sine', -5], ['triangle', 5]].forEach(([type, cents]) => {   // two slightly apart, for warmth
+        const o = ac.createOscillator(); o.type = type; o.frequency.value = n(m);
+        o.detune.value = cents + (R() - 0.5) * 3;
+        const a = ac.createGain(); a.gain.value = type === 'sine' ? 1 : 0.35;
+        o.connect(a).connect(g); o.start(at); o.stop(at + BAR + 5.2);
       });
     });
   }
@@ -114,7 +109,7 @@ window.Campfire = function (ac, dest) {
   const exp = (rate) => -Math.log(1 - R()) / rate;
   let nextChord = 0.3, chordI = 0, nextCrackle = 0.1, nextKnock = 1.5, nextSizzle = 2, heat = 0;
   return {
-    master, keysF,
+    master, tone,
     heat(v) { heat = v; },                              // 0..1, from scrolling
     ember(t, pan) { sizzle(t, pan, 0.8 + R() * 0.4); },
     schedule(to) {
@@ -123,7 +118,7 @@ window.Campfire = function (ac, dest) {
         const r = R();
         crackle(nextCrackle, R() * 1.2 - 0.6, r < 0.15 ? 0.09 + R() * 0.08 : 0.02 + R() * 0.05);
         if (r < 0.1) for (let i = 0; i < 3; i++) crackle(nextCrackle + 0.015 + R() * 0.08, R() - 0.5, 0.015 + R() * 0.04);
-        nextCrackle += exp(3.2);
+        nextCrackle += exp(2.4);
       }
       while (nextKnock < to) { knock(nextKnock, R() * 0.8 - 0.4, 0.06 + R() * 0.06); nextKnock += exp(0.12); }
       while (nextSizzle < to) { sizzle(nextSizzle, R() * 1.2 - 0.6, 0.6 + heat * 0.6); nextSizzle += exp(0.18 + heat * 2.4); }
@@ -159,7 +154,7 @@ window.Campfire = function (ac, dest) {
     fire.heat(Math.min(1, lift / 120));
     const max = document.documentElement.scrollHeight - innerHeight;
     const p = max > 0 ? scrollY / max : 0;
-    fire.keysF.frequency.setTargetAtTime(900 + p * 900, ac.currentTime, 0.8);   // keys open up as you go down
+    fire.tone.frequency.setTargetAtTime(650 + p * 450, ac.currentTime, 1.5);   // the pad warms a touch as you go down
     fire.schedule(ac.currentTime + 0.3);
   }
 
