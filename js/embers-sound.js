@@ -161,7 +161,7 @@ window.Campfire = function (ac, dest) {
   function bounce() {   // the bars move with what you're actually hearing
     const d = new Uint8Array(an.fftSize); an.getByteTimeDomainData(d);
     let s = 0; for (const v of d) s += (v - 128) ** 2;
-    const lvl = Math.min(1, Math.sqrt(s / d.length) / 6);
+    const lvl = Math.min(1, Math.sqrt(s / d.length) / 1.6);
     bars.forEach((b, i) => { b.style.transform = `scaleY(${0.25 + 0.75 * Math.min(1, lvl * (0.7 + i * 0.3))})`; });
     meter = requestAnimationFrame(bounce);
   }
