@@ -139,16 +139,16 @@ html.gate-entering .hero-foot, html.gate-entering .sound { animation: gate-chrom
 .gate.go .gate-cue { opacity: 0; }
 .gate-ripple {
   position: absolute; left: var(--rx, 50%); top: var(--ry, 57%);
-  width: 8px; height: 8px; translate: -50% -50%;
-  border: 1px solid rgba(244, 221, 23, 0.7); border-radius: 50%;
+  width: 10px; height: 10px; translate: -50% -50%;
+  border: 1px solid rgba(244, 221, 23, 0.45); border-radius: 50%;
   opacity: 0;
 }
-.gate.on .gate-ripple { animation: gate-ripple 4.2s cubic-bezier(0.15, 0.6, 0.3, 1) 2.5s infinite; }
-.gate.on .gate-ripple-2 { animation-delay: 2.85s; border-color: rgba(244, 221, 23, 0.4); }
+/* one slow, wide breath out of the ember every seven seconds or so */
+.gate.on .gate-ripple { animation: gate-ripple 7s cubic-bezier(0.2, 0.55, 0.35, 1) 2.5s infinite; }
 @keyframes gate-ripple {
-  0% { width: 8px; height: 8px; opacity: 0; }
-  6% { opacity: 0.9; }
-  55%, 100% { width: 104px; height: 104px; opacity: 0; }
+  0% { width: 10px; height: 10px; opacity: 0; }
+  8% { opacity: 0.32; }
+  58%, 100% { width: 240px; height: 240px; opacity: 0; }
 }
 .gate-hint {
   position: absolute; left: var(--rx, 50%); top: calc(var(--ry, 57%) + 2.6rem);
