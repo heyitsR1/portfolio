@@ -129,87 +129,42 @@ window.Campfire = function (ac, dest) {
   };
 };
 
-/* the toggle */
+/* the fire plays whenever sound is live (on, unlocked, tab visible); js/sfx.js decides that */
 (function () {
-  const btn = document.getElementById('sound');
-  const AC = window.AudioContext || window.webkitAudioContext;
-  if (!btn) return;
-  if (!AC) { btn.hidden = true; return; }
-  const KEY = 'r1-sound';
-  const bars = btn.querySelectorAll('.bars i');
-  let ac = null, fire, out, an, tick = null, meter = null;
-  let on = localStorage.getItem(KEY) === 'on';
-
-  function build() {
-    ac = new AC();
-    out = ac.createGain(); out.gain.value = 0;
-    an = ac.createAnalyser(); an.fftSize = 256;
-    out.connect(an).connect(ac.destination);
-    fire = Campfire(ac, out);
-    addEventListener('ember', (e) => { if (on) fire.ember(ac.currentTime + 0.02, e.detail.x * 2 - 1); });
-  }
+  const S = window.R1SOUND;
+  if (!S) return;
+  let fire = null, out, tick = null;
 
   function loop() {
     const lift = (window.EMBERS && EMBERS.lift) || 0;
     fire.heat(Math.min(1, lift / 120));
     const max = document.documentElement.scrollHeight - innerHeight;
     const p = max > 0 ? scrollY / max : 0;
-    fire.tone.frequency.setTargetAtTime(650 + p * 450, ac.currentTime, 1.5);   // the pad warms a touch as you go down
-    fire.schedule(ac.currentTime + 0.3);
+    fire.tone.frequency.setTargetAtTime(650 + p * 450, S.ac.currentTime, 1.5);   // the pad warms a touch as you go down
+    fire.schedule(S.ac.currentTime + 0.3);
   }
-
-  function bounce() {   // the bars move with what you're actually hearing
-    const d = new Uint8Array(an.fftSize); an.getByteTimeDomainData(d);
-    let s = 0; for (const v of d) s += (v - 128) ** 2;
-    const lvl = Math.min(1, Math.sqrt(s / d.length) / 1.6);
-    bars.forEach((b, i) => { b.style.transform = `scaleY(${0.25 + 0.75 * Math.min(1, lvl * (0.7 + i * 0.3))})`; });
-    meter = requestAnimationFrame(bounce);
-  }
-
   function start() {
-    if (!ac) build();
-    ac.resume().then(() => {
-      if (!on) return;
-      fire.reset(ac.currentTime);
-      out.gain.cancelScheduledValues(ac.currentTime);
-      out.gain.setTargetAtTime(0.9, ac.currentTime, 0.8);
-      if (!tick) { loop(); tick = setInterval(loop, 100); }
-      if (!meter) bounce();
-    });
+    if (!fire) {
+      out = S.ac.createGain(); out.gain.value = 0; out.connect(S.bus);
+      fire = Campfire(S.ac, out);
+      let lastEmber = 0;
+      addEventListener('ember', (e) => {
+        const t = S.ac.currentTime;
+        if (!S.live || t - lastEmber < 0.6) return;   // plenty of embers now; don't sizzle at every one
+        lastEmber = t;
+        fire.ember(t + 0.02, e.detail.x * 2 - 1);
+      });
+    }
+    fire.reset(S.ac.currentTime);
+    out.gain.cancelScheduledValues(S.ac.currentTime);
+    out.gain.setTargetAtTime(0.9, S.ac.currentTime, 1.2);
+    if (!tick) { loop(); tick = setInterval(loop, 100); }
   }
   function stop() {
-    if (!ac) return;
-    out.gain.cancelScheduledValues(ac.currentTime);
-    out.gain.setTargetAtTime(0, ac.currentTime, 0.3);
+    if (!fire) return;
+    out.gain.cancelScheduledValues(S.ac.currentTime);
+    out.gain.setTargetAtTime(0, S.ac.currentTime, 0.3);
     clearInterval(tick); tick = null;
-    cancelAnimationFrame(meter); meter = null;
-    bars.forEach(b => { b.style.transform = ''; });
-    setTimeout(() => { if (!on || document.hidden) ac.suspend(); }, 1500);
   }
-
-  function paint() {
-    btn.setAttribute('aria-pressed', on);
-    btn.querySelector('.label').textContent = on ? 'sound on' : 'sound';
-  }
-  btn.addEventListener('click', () => {
-    on = !on;
-    localStorage.setItem(KEY, on ? 'on' : 'off');
-    paint();
-    on ? start() : stop();
-  });
-
-  // came back with sound on: start on the first real gesture (scroll doesn't count)
-  if (on) {
-    const go = (e) => {
-      if (e.target.closest && e.target.closest('#sound')) return;
-      removeEventListener('pointerdown', go, true); removeEventListener('keydown', go, true);
-      if (on) start();
-    };
-    addEventListener('pointerdown', go, true); addEventListener('keydown', go, true);
-  }
-  document.addEventListener('visibilitychange', () => {
-    if (!on || !ac) return;
-    document.hidden ? stop() : start();
-  });
-  paint();
+  addEventListener('r1sound', (e) => (e.detail.live ? start() : stop()));
 })();

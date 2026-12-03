@@ -16,8 +16,7 @@
   .nav-home-link { min-height: 44px; align-items: center; }
   .nav-right { gap: 0.4rem; margin-right: -0.7rem; }
   .nav-greek { min-width: 44px; min-height: 44px; justify-content: center; align-items: center; font-size: 1.1rem; }
-  .nav-greek::before { display: none; }
-  .nav-greek[title="wall"] { display: none; } /* fewer icons on phones; the wall is still linked from the pages */
+  .nav-greek[aria-label="wall"] { display: none; } /* fewer icons on phones; the wall is still linked from the pages */
 
   .hero { padding: 6rem 0 6rem; min-height: 92svh; }
   .hero p { font-size: 1.1rem; }

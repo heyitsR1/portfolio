@@ -56,7 +56,7 @@
 
 .nav-right {
   display: flex;
-  gap: 1.6rem;
+  gap: 1.1rem;
 }
 
 .nav-greek {
@@ -68,18 +68,7 @@
   gap: 0.45em;
 }
 
-.nav-greek::before {
-  content: attr(title);
-  font-size: 0.72em;
-  color: var(--ink-3);
-  text-transform: lowercase;
-  opacity: 0;
-  transform: translateX(4px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
 .nav-greek:hover { color: var(--ink); }
-.nav-greek:hover::before { opacity: 1; transform: translateX(0); }
 
 .nav-greek.active { color: var(--sun); }
 

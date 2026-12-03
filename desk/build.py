@@ -162,7 +162,7 @@ def render_md(text):
 def nav(active, up=""):
     def a(href, title, g):
         cls = "nav-greek active" if active == title else "nav-greek"
-        return f'      <a href="{up}{href}" class="{cls}" title="{title}">{g}</a>'
+        return f'      <a href="{up}{href}" class="{cls}" aria-label="{title}">{g}</a>'
     return f'''  <nav class="navbar">
     <div class="nav-left">
       <a href="{up}index.html" class="nav-home-link" aria-label="r1, home">
@@ -213,6 +213,7 @@ def page(title, desc, active, body, up="", extra_foot="", scripts=()):
   </footer>
 
   <script src="{up}js/fireflies.js"></script>
+  <script src="{up}js/sfx.js"></script>
   <script src="{up}js/script.js"></script>{extra_scripts}
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* ============================================================
-   r1 — embers (home page): warm floor, floating full stop, sound toggle
+   r1 — embers (home page): warm floor, floating full stop
    ============================================================ */
 
 /* warm light pooling at the bottom, where the sparks come from */
@@ -10,30 +10,3 @@ body::before {
 
 .hero .dot { display: inline-block; animation: dot-float 4s ease-in-out infinite; }
 @keyframes dot-float { 50% { transform: translateY(-0.12em); text-shadow: 0 0 18px rgba(244, 221, 23, 0.6); } }
-
-/* sound toggle, bottom right */
-.sound {
-  position: fixed; z-index: 45;
-  right: max(1.1rem, env(safe-area-inset-right));
-  bottom: max(1.1rem, env(safe-area-inset-bottom));
-  display: inline-flex; align-items: center; gap: 0.55rem;
-  padding: 0.5rem 0.8rem;
-  border: 1px solid var(--line); border-radius: 999px;
-  background: rgba(0, 0, 0, 0.6);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  font: 400 0.7rem var(--mono); letter-spacing: 0.04em; color: var(--ink-3);
-  touch-action: manipulation; -webkit-user-select: none; user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: color 0.25s, border-color 0.25s, transform 0.12s ease-out;
-}
-.sound:active { transform: scale(0.96); }
-.sound:focus-visible { outline: 1px solid var(--sun-dim); outline-offset: 3px; }
-.sound[aria-pressed="true"] { color: var(--sun-dim); border-color: var(--sun-faint); }
-@media (hover: hover) and (pointer: fine) { .sound:hover { color: var(--ink); border-color: var(--line-2); } }
-
-.sound .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
-.sound .bars i {
-  width: 2px; height: 10px; background: currentColor; border-radius: 1px;
-  transform: scaleY(0.25); transform-origin: bottom; transition: transform 0.08s linear;
-}
-.sound[aria-pressed="false"] .bars i:nth-child(2) { transform: scaleY(0.45); }

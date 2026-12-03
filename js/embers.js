@@ -18,18 +18,18 @@
     W = innerWidth; H = innerHeight;
     c.width = W * dpr; c.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = W < 720 ? 22 : 46;
+    const n = Math.round(Math.min(140, Math.max(34, W * H / 11000)));   // ~120 on a laptop, ~34 on a phone
     motes = Array.from({ length: n }, () => spawn(true));
   }
 
   function spawn(anywhere) {
-    const big = Math.random() < 0.12;
+    const big = Math.random() < 0.18;
     const m = {
       x: Math.random() * W,
       y: anywhere ? Math.random() * H : H + 10 + Math.random() * 60,
       vy: (big ? 10 : 6) + Math.random() * 16,          // px/s upward
       sway: 6 + Math.random() * 18, f: 0.2 + Math.random() * 0.5, ph: Math.random() * 6.28,
-      r: big ? 1.6 + Math.random() : 0.5 + Math.random() * 0.9,
+      r: big ? 1.9 + Math.random() * 1.2 : 0.7 + Math.random() * 1.0,
       tw: Math.random() * 6.28
     };
     if (big && !anywhere) dispatchEvent(new CustomEvent('ember', { detail: { x: m.x / W } }));
@@ -47,15 +47,15 @@
       if (m.y < -20) { motes[i] = spawn(false); continue; }
       m.tw += dt * (1.2 + m.f);
       const x = m.x + Math.sin(now / 1000 * m.f + m.ph) * m.sway;
-      const k = Math.max(0, Math.min(1, m.y / H * 1.4)) * (0.55 + 0.45 * Math.sin(m.tw)); // fade near the top
-      const R = m.r * 6;
+      const k = Math.max(0, Math.min(1, m.y / H * 1.6)) * (0.65 + 0.35 * Math.sin(m.tw)); // fade near the top
+      const R = m.r * 7;
       const g = ctx.createRadialGradient(x, m.y, 0, x, m.y, R);
-      g.addColorStop(0, `rgba(255,214,90,${0.5 * k})`);
-      g.addColorStop(0.4, `rgba(244,180,23,${0.12 * k})`);
+      g.addColorStop(0, `rgba(255,214,90,${0.7 * k})`);
+      g.addColorStop(0.35, `rgba(244,180,23,${0.2 * k})`);
       g.addColorStop(1, 'rgba(244,160,23,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, m.y, R, 0, 6.283); ctx.fill();
-      ctx.fillStyle = `rgba(255,240,190,${0.9 * k})`;
-      ctx.beginPath(); ctx.arc(x, m.y, m.r * 0.6, 0, 6.283); ctx.fill();
+      ctx.fillStyle = `rgba(255,244,200,${k})`;
+      ctx.beginPath(); ctx.arc(x, m.y, m.r * 0.7, 0, 6.283); ctx.fill();
     }
     raf = requestAnimationFrame(frame);
   }
