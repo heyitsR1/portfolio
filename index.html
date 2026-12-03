@@ -11,10 +11,19 @@
   <link rel="stylesheet" href="css/4-components.css">
   <link rel="stylesheet" href="css/5-responsive.css">
   <link rel="stylesheet" href="css/6-embers.css">
+  <link rel="stylesheet" href="css/7-gate.css">
+  <script>try{if(sessionStorage.getItem('r1-in')||/[?&]in\b/.test(location.search))document.documentElement.classList.add('in')}catch(e){document.documentElement.classList.add('in')}</script>
   <link rel="icon" type="image/png" href="assets/favicon_3.png">
 </head>
 
 <body id="top">
+  <div class="gate" id="gate" data-nosfx role="dialog" aria-modal="true" aria-label="r1s.ing">
+    <div class="gate-in">
+      <div class="gate-word" aria-hidden="true">r1s<span class="dot">.</span>ing</div>
+      <button class="gate-go" type="button">enter <span aria-hidden="true">↑</span></button>
+      <button class="gate-quiet" type="button">enter quietly</button>
+    </div>
+  </div>
   <div class="grain" aria-hidden="true"></div>
 
   <nav class="navbar">
@@ -220,6 +229,7 @@
   <script src="js/sfx.js"></script>
   <script src="js/embers.js"></script>
   <script src="js/embers-sound.js"></script>
+  <script src="js/gate.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>

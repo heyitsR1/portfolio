@@ -1,0 +1,71 @@
+/* ============================================================
+   r1 — the gate. one click in, so the sound can start; then it rises away.
+   ============================================================ */
+
+html:not(.in) { overflow: hidden; }
+html:not(.in) .navbar, html:not(.in) main, html:not(.in) .foot, html:not(.in) .sound { visibility: hidden; }
+html:not(.in) .hero .rise { animation-play-state: paused; }
+html.in .gate:not(.leaving) { display: none; }
+
+.gate {
+  position: fixed; inset: 0; z-index: 90;
+  display: grid; place-items: center;
+  background: rgba(4, 4, 4, 0.5);
+  transition: transform 1.4s cubic-bezier(0.7, 0, 0.2, 1) 0.35s;
+}
+/* the gate's lower edge is a horizon; it's what you watch rise */
+.gate::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(244, 221, 23, 0.55) 50%, transparent);
+  box-shadow: 0 0 24px 2px rgba(244, 221, 23, 0.25);
+  opacity: 0; transition: opacity 0.4s ease 0.2s;
+}
+.gate.leaving { transform: translateY(-100%); pointer-events: none; }
+.gate.leaving::after { opacity: 1; }
+
+.gate-in { display: flex; flex-direction: column; align-items: center; gap: 2.2rem; padding: 0 var(--gutter); }
+
+.gate-word {
+  font-family: var(--serif); font-weight: 400; color: #fff;
+  font-size: clamp(2.8rem, 9vw, 5.2rem); line-height: 1; letter-spacing: -0.01em;
+}
+.gate-word .ch {
+  display: inline-block; opacity: 0; transform: translateY(0.5em); filter: blur(6px);
+  animation: gate-up 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: calc(0.2s + var(--i) * 0.07s);
+  transition: transform 0.7s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.6s ease, filter 0.6s ease;
+  transition-delay: calc(var(--i) * 0.04s);
+}
+.gate-word .dot { color: var(--sun); }
+@keyframes gate-up { to { opacity: 1; transform: none; filter: blur(0); } }
+.gate.leaving .gate-word .ch { animation: none; opacity: 0; transform: translateY(-0.7em); filter: blur(4px); }
+
+.gate-go, .gate-quiet {
+  font-family: var(--mono); letter-spacing: 0.06em;
+  touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+  opacity: 0; animation: gate-fade 1s ease 1.1s forwards;
+  transition: color 0.25s, border-color 0.25s, transform 0.12s ease-out;
+}
+.gate-go {
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  padding: 0.85rem 1.6rem; min-height: 44px;
+  border: 1px solid var(--sun-faint); border-radius: 999px;
+  font-size: 0.8rem; color: var(--sun);
+}
+.gate-go span { display: inline-block; animation: nudge 2.4s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { transform: translateY(0.1em); opacity: 0.5; } 50% { transform: translateY(-0.2em); opacity: 1; } }
+.gate-quiet { font-size: 0.68rem; color: var(--ink-3); padding: 0.6rem; margin-top: -1.4rem; animation-delay: 1.5s; }
+.gate-go:active, .gate-quiet:active { transform: scale(0.96); }
+.gate-go:focus-visible, .gate-quiet:focus-visible { outline: 1px solid var(--sun-dim); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .gate-go:hover { border-color: var(--sun-dim); }
+  .gate-quiet:hover { color: var(--ink-2); }
+}
+@keyframes gate-fade { to { opacity: 1; } }
+.gate.leaving .gate-go, .gate.leaving .gate-quiet { opacity: 0; animation: none; transition: opacity 0.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gate { transition: opacity 0.6s ease; }
+  .gate.leaving { transform: none; opacity: 0; }
+  .gate-word .ch, .gate-go, .gate-quiet { opacity: 1; transform: none; filter: none; animation: none; }
+}

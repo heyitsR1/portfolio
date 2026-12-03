@@ -76,6 +76,23 @@
       tone(f, t, gain || 0.018, 1.1);
       tone(f * 2.76, t, (gain || 0.018) * 0.12, 0.35);           // a glassy overtone
     },
+    // the way in: a slow arpeggio climbing two octaves over a breath of air sweeping upward
+    ascend() {
+      const ac = S.ac, t = ac.currentTime + 0.03;
+      [62, 69, 74, 78, 81, 86, 90].forEach((m, k) => {
+        const at = t + k * 0.16, f = midi(m), o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(0.016 - k * 0.0012, at + 0.09);
+        g.gain.exponentialRampToValueAtTime(0.0001, at + 2.6);
+        pan(o.connect(g), (k / 6 - 0.5) * 0.5); o.start(at); o.stop(at + 2.7);
+        tone(f * 2.76, at, 0.0015, 0.5);
+      });
+      const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+      s.buffer = noise; s.loop = true; f.type = 'bandpass'; f.Q.value = 1.4;
+      f.frequency.setValueAtTime(260, t); f.frequency.exponentialRampToValueAtTime(3200, t + 1.8);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.022, t + 0.7); g.gain.linearRampToValueAtTime(0, t + 2);
+      pan(s.connect(f).connect(g), 0); s.start(t); s.stop(t + 2.1);
+    },
     // three notes going up
     rise() { [0, 2, 4].forEach((n, k) => setTimeout(() => S.ac && sfx.note(n, 0.016), k * 90)); },
     fall() { [4, 2, 0].forEach((n, k) => setTimeout(() => S.ac && sfx.note(n, 0.012), k * 90)); }
@@ -98,6 +115,8 @@
     ensure();
     S.ac.resume().then(() => { S.unlocked = true; announce(); meterRun(); });
   }
+  S.wake = () => { unlock(); return S.ac.resume(); };
+  S.setOn = (v) => setOn(v);
   addEventListener('pointerdown', unlock, true);
   addEventListener('keydown', unlock, true);
   document.addEventListener('visibilitychange', () => {
@@ -168,7 +187,7 @@
     addEventListener('pointerover', (e) => {
       if (e.pointerType !== 'mouse' || !S.live) return;
       const el = e.target.closest && e.target.closest(HOT);
-      if (!el || el === lastHover || el === btn) { if (!el) lastHover = null; return; }
+      if (!el || el === lastHover || el === btn || el.closest('[data-nosfx]')) { if (!el) lastHover = null; return; }
       lastHover = el;
       const now = performance.now(); if (now - lastT < 45) return; lastT = now;
       const greek = el.closest('.nav-right');
@@ -178,7 +197,7 @@
 
     addEventListener('pointerdown', (e) => {
       const el = e.target.closest && e.target.closest(HOT);
-      if (!el || el === btn) return;
+      if (!el || el === btn || el.closest('[data-nosfx]')) return;
       // the first press also unlocks audio; give it a beat to wake
       const go = () => S.live && sfx.tock(panOf(e.clientX));
       S.unlocked ? go() : setTimeout(go, 60);
