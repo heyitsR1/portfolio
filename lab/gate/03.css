@@ -1,0 +1,167 @@
+/* ============================================================
+   r1 — gate 03: आरोहण.
+   the name, in its own script, waiting in the dark. one touch and it rises,
+   comes apart into light, and the light opens the page like first sun.
+   ============================================================ */
+
+/* Gotu, cut down to just the six glyphs the mark needs (a few KB) */
+@import url('https://fonts.googleapis.com/css2?family=Gotu&display=block&text=%E0%A4%86%E0%A4%B0%E0%A5%8B%E0%A4%B9%E0%A4%A3%E0%A5%A4');
+
+@property --open { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+
+/* until you're in: nothing else shows, nothing scrolls, the hero waits */
+html:not(.in) { overflow: hidden; }
+html:not(.in) .navbar, html:not(.in) main, html:not(.in) .foot, html:not(.in) .sound { visibility: hidden; }
+html:not(.in) .hero .rise { animation-play-state: paused; }
+html.in .gate:not(.leaving) { display: none; }
+
+/* under the film grain (z 50) so the glow gets the same grain as the page, and no banding */
+.gate {
+  position: fixed; inset: 0; z-index: 49; overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* the dark the embers glow through */
+.gate-veil { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.62); }
+
+/* the dawn: a soft warm glow that wakes where the word stood, then spreads across */
+.gate-beam {
+  position: absolute; top: 11.5svh; height: 70svh; left: 0; right: 0; margin: 0 auto;
+  width: min(64vw, 40rem);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255, 216, 130, 0.19), rgba(255, 210, 120, 0.13) 22%, rgba(255, 200, 100, 0.07) 44%, rgba(255, 196, 90, 0.025) 64%, rgba(255, 190, 80, 0) 84%);
+  opacity: 0; pointer-events: none;
+}
+
+/* the whole screen is the way in */
+.gate-go {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 0 var(--gutter) 7svh;
+  cursor: pointer; outline: none;
+  touch-action: manipulation;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gate-mark {
+  position: relative; display: block;
+  font-family: 'Gotu', 'Kohinoor Devanagari', 'Noto Serif Devanagari', serif;
+  font-weight: 400; font-size: clamp(4rem, 13vw, 7.4rem); line-height: 1.5;
+  white-space: nowrap; color: #f1ede3;
+  transition: transform 0.16s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.gate-word, .gate-sheen { display: block; }
+.gate-sheen { position: absolute; inset: 0; pointer-events: none; }
+.gate-word .dot { color: var(--sun); }
+/* the danda is the yellow full stop here; Gotu cuts it heavy, so slim it a touch */
+.gate-mark .dot { display: inline-block; transform: scaleX(0.74); transform-origin: 30% 50%; }
+
+/* a warm light that drifts up through the letters now and then */
+.gate-sheen {
+  color: #ffdf86; opacity: 0;
+  -webkit-mask-image: linear-gradient(to top, transparent 42%, #000 50%, transparent 58%);
+  mask-image: linear-gradient(to top, transparent 42%, #000 50%, transparent 58%);
+  -webkit-mask-size: 100% 300%; mask-size: 100% 300%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+.gate-sheen .dot { color: transparent; } /* the danda keeps its own yellow */
+
+/* the word's light: shafts rising off its stems (painted by 03.js from the glyphs themselves) */
+.gate-rays {
+  position: absolute; left: 50%; bottom: 30%;
+  transform: translateX(-50%); transform-origin: 50% 100%;
+  opacity: 0; pointer-events: none;
+}
+
+.gate-name {
+  display: block; margin-top: 0.2rem;
+  font-family: var(--mono); font-size: 0.72rem; line-height: 1; letter-spacing: 0.34em;
+  margin-right: -0.34em; /* the tracking after the last letter would push it off centre */
+  color: #77736a; opacity: 0;
+  transition: color 0.4s ease;
+}
+
+/* ---------- arriving: the light comes up into the word ---------- */
+.gate.ready .gate-word {
+  -webkit-mask-image: linear-gradient(to top, #000 33%, transparent 66%);
+  mask-image: linear-gradient(to top, #000 33%, transparent 66%);
+  -webkit-mask-size: 100% 300%; mask-size: 100% 300%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  animation: g3-dawn 1.6s cubic-bezier(0.3, 0.5, 0.25, 1) 0.1s both;
+}
+.gate:not(.ready) .gate-word { opacity: 0; }
+.gate.ready .gate-sheen { animation: g3-sheen 7.5s cubic-bezier(0.45, 0, 0.55, 1) 3s infinite; }
+.gate.ready .gate-name { animation: g3-in 1.1s ease 1s both; }
+.gate.ready .gate-name .dot { animation: g3-breathe 3.6s ease-in-out 2.4s infinite; }
+
+@keyframes g3-dawn {
+  from { -webkit-mask-position: 0 0%; mask-position: 0 0%; transform: translateY(0.08em); }
+  to   { -webkit-mask-position: 0 100%; mask-position: 0 100%; transform: none; }
+}
+@keyframes g3-sheen {
+  0%       { -webkit-mask-position: 0 0%; mask-position: 0 0%; opacity: 0.8; }
+  34%      { -webkit-mask-position: 0 100%; mask-position: 0 100%; opacity: 0.8; }
+  34.1%, 100% { -webkit-mask-position: 0 100%; mask-position: 0 100%; opacity: 0; }
+}
+@keyframes g3-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes g3-breathe { 50% { opacity: 0.35; } }
+
+/* touch: it gives a little under the finger */
+.gate-go:active .gate-mark { transform: scale(0.985); }
+.gate-go:focus-visible .gate-name { color: var(--sun-dim); }
+@media (hover: hover) and (pointer: fine) {
+  .gate-go:hover .gate-name { color: var(--ink-2); }
+}
+
+/* ---------- leaving: it rises, comes apart into light, and the light opens the page ----------
+   (the dark opens as a soft ellipse from where the word stood, so no edge or slit ever shows) */
+.gate.leaving { pointer-events: none; }
+.gate.leaving .gate-name { animation: g3-out 0.3s ease both; }
+.gate.leaving .gate-mark { transform: none; animation: g3-lift 1.05s cubic-bezier(0.3, 0, 0.4, 1) both; }
+.gate.leaving .gate-word {
+  -webkit-mask-image: linear-gradient(to top, transparent 35%, #000 65%);
+  mask-image: linear-gradient(to top, transparent 35%, #000 65%);
+  -webkit-mask-size: 100% 300%; mask-size: 100% 300%;
+  animation: g3-burn 0.74s cubic-bezier(0.3, 0.1, 0.5, 1) 0.05s both;
+}
+.gate.leaving .gate-sheen { display: none; }
+.gate.leaving .gate-word { color: #ffe39a; transition: color 0.26s ease; } /* touched by the light: it turns gold */
+.gate.leaving .gate-rays { animation: g3-rays 1.3s cubic-bezier(0.22, 0.6, 0.3, 1) both; }
+.gate.leaving .gate-beam { animation: g3-ignite 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both, g3-spread 1.1s cubic-bezier(0.4, 0, 0.3, 1) 0.45s both; }
+.gate.leaving .gate-veil {
+  -webkit-mask-image: radial-gradient(calc(var(--open) * 1.6) calc(var(--open) * 1.9) at 50% 46%, transparent 30%, #000 100%);
+  mask-image: radial-gradient(calc(var(--open) * 1.6) calc(var(--open) * 1.9) at 50% 46%, transparent 30%, #000 100%);
+  animation: g3-open 1.15s cubic-bezier(0.45, 0, 0.25, 1) 0.2s both, g3-out 0.7s ease 0.8s both;
+}
+
+/* what isn't part of the hero's own rise comes up softly instead of popping in */
+html.entering .navbar, html.entering .hero-foot, html.entering .sound { animation: g3-in 1s ease 0.1s both; }
+
+@keyframes g3-out { to { opacity: 0; } }
+@keyframes g3-lift { to { transform: translateY(-11svh); } }
+/* the mask's soft edge starts just under the ink and climbs past the top of the ो, so nothing lingers */
+@keyframes g3-burn {
+  0%   { -webkit-mask-position: 0 8%; mask-position: 0 8%; filter: blur(0) drop-shadow(0 0 0 rgba(255, 196, 80, 0)); opacity: 1; }
+  45%  { filter: blur(0.8px) drop-shadow(0 0 10px rgba(255, 196, 80, 0.55)); }
+  70%  { opacity: 1; }
+  100% { -webkit-mask-position: 0 100%; mask-position: 0 100%; filter: blur(3px) drop-shadow(0 0 16px rgba(255, 196, 80, 0.6)); opacity: 0; }
+}
+@keyframes g3-rays {
+  0%   { opacity: 0; transform: translateX(-50%) scaleY(0.22); }
+  26%  { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-50%) scaleY(1.1); }
+}
+@keyframes g3-ignite { from { opacity: 0; transform: scaleX(0.4); } to { opacity: 1; transform: scaleX(1); } }
+@keyframes g3-spread { to { opacity: 0; transform: scaleX(3); } }
+@keyframes g3-open { to { --open: 62%; } }
+
+/* ---------- reduced motion: the mark is simply there; going in is a slow fade (js) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .gate.ready .gate-word, .gate.ready .gate-name, .gate.ready .gate-name .dot,
+  .gate.ready .gate-sheen, .gate.leaving .gate-word, .gate.leaving .gate-mark, .gate.leaving .gate-name,
+  .gate.leaving .gate-rays, .gate.leaving .gate-beam, .gate.leaving .gate-veil {
+    animation: none; -webkit-mask-image: none; mask-image: none; transform: none; filter: none;
+  }
+  .gate.ready .gate-name { opacity: 1; }
+  .gate-sheen, .gate-rays, .gate-beam { display: none; }
+}

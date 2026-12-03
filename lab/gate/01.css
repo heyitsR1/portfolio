@@ -1,0 +1,134 @@
+/* ============================================================
+   r1 — gate 01: the dot ascends.
+   one ember in the dark: the full stop of r1s.ing. touch it and it rises,
+   the night clears from the fire up, and the ember settles in as the
+   full stop of "Hi, I'm Aarohan." the motion is driven by gate/01.js.
+   ============================================================ */
+
+/* the site waits behind the gate (same contract as css/7-gate.css) */
+html { scrollbar-gutter: stable; }                 /* no sideways jump when the page unlocks */
+html:not(.in) { overflow: hidden; }
+html:not(.in) .navbar, html:not(.in) main, html:not(.in) .foot, html:not(.in) .sound { visibility: hidden; }
+html:not(.in) .hero .rise { animation-play-state: paused; }
+/* while the ember is in the air, the headline's own full stop waits for it */
+html.g01-fly .hero h1 .dot { opacity: 0; }
+
+.g01 {
+  position: fixed; inset: 0; z-index: 49;          /* under the film grain (50); over the nav (40) and the sound button (45) */
+  --x: 50%; --y: 63%;                              /* where the ember rests; a little low, so it has room to rise */
+  -webkit-tap-highlight-color: transparent;
+}
+.g01:not(.ready) { background: rgba(0, 0, 0, 0.9); }   /* until the sky canvas has painted */
+.g01.go { pointer-events: none; }                  /* once it's going, the page underneath is yours */
+
+.g01-sky, .g01-wake { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+
+/* the whole screen is the way in */
+.g01-go {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  cursor: pointer; outline: none;
+  touch-action: manipulation;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* r1s.ing, set small and quiet. the full stop is an empty slot; the ember sits in it */
+.g01-word {
+  position: absolute; left: var(--x); top: var(--y);
+  transform: translate(-50%, -50%);
+  padding-left: 0.42em;                            /* balances the tracking after the g, so the slot is dead centre */
+  font-family: var(--mono); font-weight: 400; font-size: 0.84rem; line-height: 1;
+  letter-spacing: 0.42em; color: var(--ink-3);
+  white-space: nowrap;
+}
+.g01-slot { display: inline-block; width: 0.6em; height: 0; margin-right: 0.42em; vertical-align: baseline; }   /* one mono cell, like a real full stop */
+.g01-a, .g01-b {
+  display: inline-block; opacity: 0; filter: blur(3px);
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.3, 0, 0.2, 1), filter 0.4s ease;
+}
+.g01-a { transform: translateX(0.45em); }          /* they start close to the ember and settle outward, as if lit by it */
+.g01-b { transform: translateX(-0.45em); }
+.g01.on .g01-a, .g01.on .g01-b {
+  opacity: 1; transform: none; filter: none;
+  transition: opacity 1.3s ease 0.85s, transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.85s, filter 1.2s ease 0.85s;
+}
+/* on the way in they let go, sinking a touch as the ember leaves them */
+.g01.go .g01-a, .g01.go .g01-b {
+  opacity: 0; filter: blur(2px);
+  transition: opacity 0.35s ease, transform 0.6s cubic-bezier(0.3, 0, 0.2, 1), filter 0.35s ease;
+}
+.g01.go .g01-a { transform: translate(-0.35em, 0.3em); }
+.g01.go .g01-b { transform: translate(0.35em, 0.3em); }
+
+/* ---------- the ember ----------
+   .g01-dot is a copy of the headline's full stop (same face, size and box, set by the js),
+   so where it lands it is pixel-for-pixel the real one. --ox/--oy is the centre of its ink. */
+.g01-ember {
+  position: fixed; left: 0; top: 0; width: 0; height: 0;
+  transform-origin: 0 0; pointer-events: none;
+  will-change: transform, opacity;
+}
+.g01-press {
+  position: absolute; left: 0; top: 0; width: 0; height: 0;
+  transform-origin: var(--ox, 0) var(--oy, 0);
+  opacity: 0; scale: 0.35;
+  transition: transform 0.16s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.g01.on .g01-press { animation: g01-kindle 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both; }
+@keyframes g01-kindle {
+  0% { opacity: 0; scale: 0.35; }
+  35% { opacity: 1; }
+  100% { opacity: 1; scale: 1; }
+}
+
+.g01-dot {
+  position: absolute; left: 0; top: 0; display: block; white-space: pre;
+  font-family: var(--serif); font-size: 4.6rem; line-height: 1.05; letter-spacing: -0.015em;   /* overwritten from the real one */
+  color: var(--sun);
+  text-shadow: 0 0 0.05em rgba(255, 240, 170, 0.85), 0 0 0.14em rgba(244, 205, 40, 0.5);
+}
+
+/* the glow around it, breathing like a coal. two layers on different clocks so it never quite repeats */
+.g01-near {
+  position: absolute; left: var(--ox, 0); top: var(--oy, 0); width: 0; height: 0;
+  opacity: calc(0.72 + 0.5 * max(var(--near, 0), var(--press, 0)));
+  transform: scale(calc(1 + 0.3 * max(var(--near, 0), var(--press, 0))));
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.g01-halo {
+  position: absolute; left: calc(var(--d, 10px) * -7); top: calc(var(--d, 10px) * -7);
+  width: calc(var(--d, 10px) * 14); height: calc(var(--d, 10px) * 14); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 222, 110, 0.34), rgba(244, 186, 23, 0.12) 38%, rgba(244, 160, 23, 0.03) 70%, rgba(244, 160, 23, 0));
+  animation: g01-breathe 3.9s ease-in-out infinite;
+}
+.g01-halo-2 {
+  left: calc(var(--d, 10px) * -16); top: calc(var(--d, 10px) * -16);
+  width: calc(var(--d, 10px) * 32); height: calc(var(--d, 10px) * 32);
+  background: radial-gradient(closest-side, rgba(244, 180, 23, 0.075), rgba(244, 160, 23, 0.025) 50%, rgba(244, 160, 23, 0));
+  animation: g01-breathe-2 6.3s ease-in-out -2.1s infinite;
+}
+@keyframes g01-breathe { 0%, 100% { opacity: 0.6; transform: scale(0.88); } 50% { opacity: 1; transform: scale(1.05); } }
+@keyframes g01-breathe-2 { 0%, 100% { opacity: 0.55; transform: scale(0.94); } 45% { opacity: 1; transform: scale(1.04); } }
+
+/* keyboard focus: a thin ring around the ember, nothing else */
+.g01-ring {
+  position: absolute; left: var(--ox, 0); top: var(--oy, 0);
+  width: calc(var(--d, 10px) * 4.4); height: calc(var(--d, 10px) * 4.4);
+  margin: calc(var(--d, 10px) * -2.2) 0 0 calc(var(--d, 10px) * -2.2);
+  border: 1px solid var(--sun-dim); border-radius: 50%;
+  opacity: 0; transform: scale(0.8);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.g01-go:focus-visible ~ .g01-ember .g01-ring { opacity: 0.6; transform: none; }
+.g01.go .g01-ring { opacity: 0 !important; transition-duration: 0.15s; }
+
+/* press: the ember tightens and flares under the finger, before the click lands */
+.g01-go:active ~ .g01-ember { --press: 1; }
+.g01-go:active ~ .g01-ember .g01-press { transform: scale(0.86); transition-duration: 0.08s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .g01 *, .g01 *::before, .g01 *::after { animation: none !important; }
+  .g01-press { opacity: 1; scale: 1; }
+  .g01-a, .g01-b { opacity: 1; transform: none; filter: none; }
+  .g01-halo { opacity: 0.8; }
+}

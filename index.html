@@ -13,16 +13,18 @@
   <link rel="stylesheet" href="css/6-embers.css">
   <link rel="stylesheet" href="css/7-gate.css">
   <script>try{if(sessionStorage.getItem('r1-in')||/[?&]in\b/.test(location.search))document.documentElement.classList.add('in')}catch(e){document.documentElement.classList.add('in')}</script>
+  <noscript><style>.gate{display:none}html:not(.in){overflow:visible}html:not(.in) .navbar,html:not(.in) main,html:not(.in) .foot{visibility:visible}html:not(.in) .hero .rise{animation-play-state:running}</style></noscript>
   <link rel="icon" type="image/png" href="assets/favicon_3.png">
 </head>
 
 <body id="top">
   <div class="gate" id="gate" data-nosfx role="dialog" aria-modal="true" aria-label="r1s.ing">
-    <div class="gate-in">
-      <div class="gate-word" aria-hidden="true">r1s<span class="dot">.</span>ing</div>
-      <button class="gate-go" type="button">enter <span aria-hidden="true">↑</span></button>
-      <button class="gate-quiet" type="button">enter quietly</button>
-    </div>
+    <canvas class="gate-sky" aria-hidden="true"></canvas>
+    <canvas class="gate-wake" aria-hidden="true"></canvas>
+    <button class="gate-go" type="button" aria-label="enter">
+      <span class="gate-word" aria-hidden="true"><span class="gate-a">r1s</span><span class="gate-slot"></span><span class="gate-b">ing</span></span>
+    </button>
+    <div class="gate-ember" aria-hidden="true"><div class="gate-press"><div class="gate-near"><span class="gate-halo"></span><span class="gate-halo gate-halo-2"></span></div><span class="gate-ring"></span><span class="gate-dot">.</span></div></div>
   </div>
   <div class="grain" aria-hidden="true"></div>
 
