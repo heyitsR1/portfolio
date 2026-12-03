@@ -106,6 +106,8 @@
     const want = clamp(wordPx * 0.27, 3.4, 4.8);        // the ember's diameter at rest, in px
     const k = want / m.d;
     rest = { x: s.left - g.left + s.width / 2, y: s.top - g.top - want * 0.36, s: k };   // a hair low: its glow lifts it optically
+    gate.style.setProperty('--rx', rest.x + 'px');      // the cue (ripple + hint) is centred on it
+    gate.style.setProperty('--ry', rest.y + 'px');
   }
 
   function place(cx, cy, s, o) {

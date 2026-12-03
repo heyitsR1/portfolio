@@ -111,27 +111,28 @@
   /* ---------- the button ---------- */
   let btn = document.getElementById('sound');
   const css = document.createElement('style');
+  // just three small bars in the corner: lying flat when it's off, moving with the sound when it's on.
+  // no pill, no words; the button itself is a full 44px target around them.
   css.textContent = `
-  .sound{position:fixed;z-index:45;right:max(1.1rem,env(safe-area-inset-right));bottom:max(1.1rem,env(safe-area-inset-bottom));
-    display:inline-flex;align-items:center;gap:.55rem;padding:.5rem .8rem;border:1px solid var(--line);border-radius:999px;
-    background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-    font:400 .7rem var(--mono);letter-spacing:.04em;color:var(--ink-3);
+  .sound{position:fixed;z-index:45;right:max(.6rem,env(safe-area-inset-right));bottom:max(.6rem,env(safe-area-inset-bottom));
+    width:44px;height:44px;display:grid;place-items:center;border-radius:50%;
+    color:var(--ink-3);opacity:.75;
     touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
-    transition:color .25s,border-color .25s,transform .12s ease-out}
-  .sound:active{transform:scale(.96)}
-  .sound:focus-visible{outline:1px solid var(--sun-dim);outline-offset:3px}
-  .sound[aria-pressed="true"]{color:var(--sun-dim);border-color:var(--sun-faint)}
-  @media (hover:hover) and (pointer:fine){.sound:hover{color:var(--ink);border-color:var(--line-2)}}
-  .sound .bars{display:inline-flex;align-items:flex-end;gap:2px;height:10px}
-  .sound .bars i{width:2px;height:10px;background:currentColor;border-radius:1px;transform:scaleY(.25);transform-origin:bottom;transition:transform .08s linear}
-  .sound[aria-pressed="false"] .bars i:nth-child(2){transform:scaleY(.45)}`;
+    transition:color .3s,opacity .3s,transform .12s ease-out}
+  .sound:active{transform:scale(.88)}
+  .sound:focus-visible{outline:1px solid var(--sun-dim);outline-offset:-6px}
+  .sound[aria-pressed="true"]{color:var(--sun-dim);opacity:.8}
+  @media (hover:hover) and (pointer:fine){.sound:hover{opacity:1}}
+  .sound .bars{display:flex;align-items:flex-end;gap:2px;height:11px}
+  .sound .bars i{width:1.5px;height:11px;background:currentColor;border-radius:1px;transform:scaleY(.14);transform-origin:bottom;transition:transform .35s ease}
+  .sound[aria-pressed="true"] .bars i{transition:none}`;
   document.head.append(css);
 
   function mount() {
     if (!btn) {
       btn = document.createElement('button');
       btn.id = 'sound'; btn.className = 'sound'; btn.type = 'button'; btn.setAttribute('aria-label', 'sound');
-      btn.innerHTML = '<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="label"></span>';
+      btn.innerHTML = '<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>';
       document.body.append(btn);
     }
     btn.addEventListener('click', () => {
@@ -146,18 +147,24 @@
   function paint() {
     if (!btn) return;
     btn.setAttribute('aria-pressed', S.on);
-    btn.querySelector('.label').textContent = S.on ? 'sound on' : 'sound off';
-    if (!S.on) btn.querySelectorAll('.bars i').forEach(b => { b.style.transform = ''; });
+    btn.setAttribute('aria-label', S.on ? 'sound on' : 'sound off');
+    const old = btn.querySelector('.label'); if (old) old.remove();
+    if (!S.on) { lv.fill(0); btn.querySelectorAll('.bars i').forEach(b => { b.style.transform = ''; }); }
   }
   function meterRun() {
     if (S.live && !meter && btn) meter = requestAnimationFrame(bounce);
   }
-  function bounce() {
+  const lv = [0, 0, 0];             // each bar eases toward the level, so they sway rather than twitch
+  function bounce(now) {
     if (!S.live) { meter = null; paint(); return; }
     const d = new Uint8Array(an.fftSize); an.getByteTimeDomainData(d);
     let s = 0; for (const v of d) s += (v - 128) ** 2;
     const lvl = Math.min(1, Math.sqrt(s / d.length) / 1.6);
-    btn.querySelectorAll('.bars i').forEach((b, i) => { b.style.transform = `scaleY(${0.25 + 0.75 * Math.min(1, lvl * (0.7 + i * 0.3))})`; });
+    btn.querySelectorAll('.bars i').forEach((b, i) => {
+      const want = lvl * (0.55 + 0.25 * Math.sin((now || 0) / (420 + i * 170) + i * 2));
+      lv[i] += (want - lv[i]) * 0.12;
+      b.style.transform = `scaleY(${(0.18 + 0.72 * Math.min(1, Math.max(0, lv[i]))).toFixed(3)})`;
+    });
     meter = requestAnimationFrame(bounce);
   }
 

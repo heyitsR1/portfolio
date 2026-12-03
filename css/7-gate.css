@@ -132,10 +132,46 @@ html.gate-entering .hero-foot, html.gate-entering .sound { animation: gate-chrom
 .gate-go:active ~ .gate-ember { --press: 1; }
 .gate-go:active ~ .gate-ember .gate-press { transform: scale(0.86); transition-duration: 0.08s; }
 
+/* ---------- the cue ----------
+   once the word has settled: a thin ring breathes out of the ember now and then, and a quiet
+   line under the word says what to do. both let go the moment you touch. */
+.gate-cue { position: absolute; inset: 0; pointer-events: none; transition: opacity 0.25s ease; }
+.gate.go .gate-cue { opacity: 0; }
+.gate-ripple {
+  position: absolute; left: var(--rx, 50%); top: var(--ry, 57%);
+  width: 8px; height: 8px; translate: -50% -50%;
+  border: 1px solid rgba(244, 221, 23, 0.7); border-radius: 50%;
+  opacity: 0;
+}
+.gate.on .gate-ripple { animation: gate-ripple 4.2s cubic-bezier(0.15, 0.6, 0.3, 1) 2.5s infinite; }
+.gate.on .gate-ripple-2 { animation-delay: 2.85s; border-color: rgba(244, 221, 23, 0.4); }
+@keyframes gate-ripple {
+  0% { width: 8px; height: 8px; opacity: 0; }
+  6% { opacity: 0.9; }
+  55%, 100% { width: 104px; height: 104px; opacity: 0; }
+}
+.gate-hint {
+  position: absolute; left: var(--rx, 50%); top: calc(var(--ry, 57%) + 2.6rem);
+  translate: -50% 0; padding-left: 0.34em;         /* balances the tracking */
+  font-family: var(--mono); font-weight: 300; font-size: 0.66rem; line-height: 1;
+  letter-spacing: 0.34em; color: rgba(154, 150, 140, 0.72); white-space: nowrap;
+  opacity: 0;
+}
+.gate.on .gate-hint { animation: gate-hint-in 1.4s ease 2.9s forwards, gate-hint-breathe 4.2s ease-in-out 4.3s infinite; }
+@keyframes gate-hint-in { to { opacity: 1; } }
+@keyframes gate-hint-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+.gate-hint-tap { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .gate-hint-click { display: none; }
+  .gate-hint-tap { display: inline; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gate *, .gate *::before, .gate *::after { animation: none !important; }
   .gate-press { opacity: 1; scale: 1; }
   .gate-a, .gate-b { opacity: 1; transform: none; filter: none; }
   .gate-halo { opacity: 0.8; }
+  .gate-ripple { display: none; }
+  .gate-hint { opacity: 1; }
   html.gate-entering .navbar, html.gate-entering .hero-foot, html.gate-entering .sound { animation: none; }
 }
