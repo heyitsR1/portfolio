@@ -120,8 +120,9 @@ s { text-decoration-color: var(--sun-dim); }
 
 /* ---------- moving between pages ----------
    the page you're leaving lifts away, the next one rises into its place; the nav holds still.
-   cross-document view transitions: Chrome and Safari 18.2+; elsewhere it's an ordinary page load. */
-@view-transition { navigation: auto; }
+   cross-document view transitions: Chrome and Safari 18.2+; elsewhere it's an ordinary page load.
+   the opt-in itself (@view-transition) is an inline <style> in each page's head: the next page has
+   to know it before its body starts, and this file may still be on its way then. */
 ::view-transition-old(root) { animation: page-out 0.24s cubic-bezier(0.4, 0, 1, 1) both; }
 ::view-transition-new(root) { animation: page-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.16s both; }
 ::view-transition-group(nav), ::view-transition-group(sound) { animation-duration: 0.3s; }
@@ -129,9 +130,6 @@ s { text-decoration-color: var(--sun-dim); }
 @keyframes page-in { from { opacity: 0; transform: translateY(16px); } }
 .navbar { view-transition-name: nav; }
 
-@media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
-}
 
 /* leftovers from older pages — keep them out of sight */
 .scroll-progress-container, .hamburger-menu, #scroll-to-top { display: none !important; }

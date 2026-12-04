@@ -195,6 +195,7 @@ def page(title, desc, active, body, up="", extra_foot="", scripts=()):
   <link rel="stylesheet" href="{up}css/5-responsive.css">
   <link rel="stylesheet" href="{up}css/6-embers.css">
   <meta name="theme-color" content="#000000">
+  <style>@view-transition{{navigation:auto}}@media (prefers-reduced-motion:reduce){{@view-transition{{navigation:none}}}}</style>
   <link rel="icon" type="image/png" href="{up}assets/favicon_3.png">
 </head>
 
