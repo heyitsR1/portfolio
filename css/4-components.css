@@ -58,6 +58,8 @@
 
 .hero-foot .clock { color: var(--ink-2); }
 .hero-foot .clock b { color: var(--sun-dim); font-weight: 400; }
+.hero-foot .clock .colon { font-style: normal; animation: colon 2s ease-in-out infinite; }
+@keyframes colon { 50% { opacity: 0.2; } }
 
 .hero-foot a { color: var(--ink-3); }
 .hero-foot a:hover { color: var(--sun); }
@@ -123,6 +125,11 @@ a.row .name::after {
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .list .row > * { transition: opacity 0.35s ease, color 0.25s ease; }
+  .list:has(.row:hover) .row:not(:hover) > * { opacity: 0.4; }
+}
+
 .after {
   margin-top: 1.4rem;
   font-family: var(--mono);
@@ -172,20 +179,47 @@ a.row .name::after {
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: #000 url('../assets/moon.png') center 40% / cover no-repeat;
   overflow: hidden;
 }
 
-.moon::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.35) 25%, rgba(0,0,0,0.35) 75%, #000 100%);
+/* the picture, twice: the back copy is the moon, the front copy is masked down to the clouds.
+   as the section comes up the screen, the moon climbs out from behind them and brightens.
+   lined up exactly at the end, so where it settles it's the original picture. */
+.moon-sky {
+  position: absolute; inset: 0; z-index: 0;
+  /* the picture fades into the night at both ends, at the same .65 the old black wash left it,
+     so the embers drift on behind it and there's no edge where the section starts */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.65) 32%, rgba(0, 0, 0, 0.65) 68%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.65) 32%, rgba(0, 0, 0, 0.65) 68%, transparent);
 }
+.moon-sky i {
+  position: absolute;
+  left: 0; right: 0; top: -18%; bottom: 0;
+  background: url('../assets/moon.png') center 40% / cover no-repeat;
+}
+.moon-near {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 46%, #000 66%);
+  mask-image: linear-gradient(to bottom, transparent 46%, #000 66%);
+}
+@supports (animation-timeline: view()) {
+  .moon { view-timeline: --moon block; }
+  .moon-far {
+    animation: moonrise linear both;
+    animation-timeline: --moon;
+    animation-range: entry 0% cover 50%;
+  }
+  @keyframes moonrise {
+    from { transform: translateY(13%); opacity: 0.45; }
+    to { transform: none; opacity: 1; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .moon-far { animation: none; } }
+
+
 
 .moon blockquote {
   position: relative;
+  z-index: 2;
   padding: 0 var(--gutter);
 }
 
@@ -289,6 +323,18 @@ a.row .name::after {
 
 .send:hover { color: var(--sun); }
 .send:disabled { color: var(--ink-3); border-color: var(--ink-3); cursor: default; }
+
+.form.burn { pointer-events: none; animation: burn 0.9s cubic-bezier(0.5, 0, 0.75, 0) forwards; }
+.form.burn input, .form.burn textarea, .form.burn .send {
+  color: #f6c64a; border-color: var(--sun-dim);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+@keyframes burn {
+  25% { opacity: 1; filter: blur(0); }
+  100% { opacity: 0; transform: translateY(-20px); filter: blur(4px); }
+}
+.sent { animation: sent-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes sent-in { from { opacity: 0; transform: translateY(14px); } }
 
 .sent {
   margin-top: 2rem;
@@ -524,7 +570,9 @@ a.row .name::after {
 .album figure:nth-child(3n + 2) { transition-delay: 0.08s; }
 .album figure:nth-child(3n + 3) { transition-delay: 0.16s; }
 
-/* ---------- album lightbox ---------- */
+/* ---------- album lightbox ----------
+   the photo flies in from its print (js/album.js); the dark comes up behind it on its own layer,
+   so the photo itself never fades. */
 .lb {
   position: fixed;
   inset: 0;
@@ -533,16 +581,25 @@ a.row .name::after {
   align-items: center;
   justify-content: center;
   padding: clamp(1rem, 4vw, 3rem);
-  background: rgba(0, 0, 0, 0.94);
-  backdrop-filter: blur(6px);
-  opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s;
+  transition: none;                      /* it must be visible the instant it opens, so focus can land in it */
+  touch-action: pinch-zoom;              /* one finger drags the print (js); two still zoom */
+  -webkit-tap-highlight-color: transparent;
 }
 
-.lb.on { opacity: 1; visibility: visible; }
+.lb.on { visibility: visible; }
+
+.lb-bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.94);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.lb.shown .lb-bg { opacity: 1; transition-duration: 0.5s; }
 
 .lb figure {
+  position: relative;
   margin: 0;
   max-width: min(100%, 68rem);
   max-height: 100%;
@@ -553,17 +610,17 @@ a.row .name::after {
 
 .lb img {
   max-width: 100%;
-  max-height: calc(100vh - 9rem);
+  max-height: calc(100svh - 9rem);
   width: auto;
   margin: 0 auto;
   object-fit: contain;
   border: 1px solid var(--line);
-  opacity: 0;
-  transform: scale(0.985);
-  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
+  will-change: transform;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
-
-.lb.ready img { opacity: 1; transform: none; }
 
 .lb figcaption {
   display: flex;
@@ -577,6 +634,17 @@ a.row .name::after {
 }
 
 .lb figcaption .when { color: var(--sun-dim); white-space: nowrap; }
+
+/* everything but the photo arrives a beat after it, and leaves first */
+.lb figcaption, .lb-btn, .lb-count {
+  opacity: 0;
+  transition: opacity 0.18s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.lb.shown figcaption, .lb.shown .lb-btn, .lb.shown .lb-count {
+  opacity: var(--ui, 1);
+  transition: opacity 0.4s ease 0.3s, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.lb.dragging figcaption, .lb.dragging .lb-btn, .lb.dragging .lb-count { transition: none; }
 
 /* controls */
 .lb-btn {
@@ -592,27 +660,39 @@ a.row .name::after {
   border: 1px solid var(--line);
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.5);
-  transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
-.lb-btn:hover { color: var(--sun); border-color: var(--line-2); }
+@media (hover: hover) and (pointer: fine) {
+  .lb-btn:hover { color: var(--sun); border-color: var(--line-2); }
+  .lb-prev:hover { transform: translateY(-50%) translateX(-2px); }
+  .lb-next:hover { transform: translateY(-50%) translateX(2px); }
+}
+.lb-btn:active { color: var(--sun); }
+/* on a touchscreen you swipe between prints, like any photo viewer; the arrows would only sit on the picture */
+@media (hover: none) and (pointer: coarse) { .lb-prev, .lb-next { display: none; } }
 .lb-btn:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
 
 .lb-close { top: clamp(1rem, 3vw, 2rem); right: clamp(1rem, 3vw, 2rem); }
 .lb-prev  { left: clamp(0.6rem, 2.5vw, 2rem); top: 50%; transform: translateY(-50%); }
 .lb-next  { right: clamp(0.6rem, 2.5vw, 2rem); top: 50%; transform: translateY(-50%); }
-.lb-prev:hover { transform: translateY(-50%) translateX(-2px); }
-.lb-next:hover { transform: translateY(-50%) translateX(2px); }
+.lb-close:active { transform: scale(0.92); }
+.lb-prev:active, .lb-next:active { transform: translateY(-50%) scale(0.92); }
 
 .lb-count {
   position: absolute;
-  bottom: clamp(1rem, 3vw, 2rem);
+  bottom: max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--mono);
   font-size: 0.72rem;
   color: var(--ink-3);
 }
+
+/* the print that's in your hands has left its spot on the table */
+.album figure.away .shot { visibility: hidden; }
 
 /* the page behind shouldn't scroll while the lightbox is up */
 body.lb-open { overflow: hidden; }
@@ -867,6 +947,17 @@ body.lb-open { overflow: hidden; }
 .tile .go a:active { color: var(--sun); }
 
 .tile.hot { --gl: rgba(244, 221, 23, 0.22); position: relative; z-index: 1; }
+.tile.hot::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0; height: 80%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(90% 100% at 50% 100%, rgba(244, 165, 23, 0.1), rgba(244, 165, 23, 0.03) 45%, rgba(244, 165, 23, 0) 75%);
+  animation: coals 5.5s ease-in-out infinite;
+}
+.tile.hot:nth-child(2n)::after { animation-duration: 6.6s; animation-delay: -2.6s; }
+@keyframes coals { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
 .tile.hot h2 { color: #fff; }
 .tile.dead h2 { color: var(--ink-2); text-decoration: line-through; text-decoration-color: var(--sun-dim); text-decoration-thickness: 1px; }
 .tile.quiet h2 { color: var(--ink-2); }
@@ -952,7 +1043,27 @@ body.lb-open { overflow: hidden; }
 }
 .album.prints .meta .cap { color: var(--ink-2); }
 
+/* a print develops as it arrives: it comes up pale and grey and the colour settles in */
+.album.prints figure.reveal img {
+  filter: saturate(0.1) brightness(1.12) contrast(0.88);
+  transition: filter 1.8s cubic-bezier(0.3, 0.6, 0.2, 1) 0.15s, box-shadow 0.6s ease;
+}
+.album.prints figure.reveal.in img { filter: saturate(0.94); }
+
+/* picking one up: it lifts off the table and half straightens, the firelight catches its underside */
+.album.prints .shot {
+  overflow: visible;
+  transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), rotate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), scale 0.14s ease-out;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.album.prints .shot:active { scale: 0.985; }
+
 @media (hover: hover) and (pointer: fine) {
-  .album.prints .shot:hover img { transform: scale(1.02); }
+  .album.prints .shot:hover { translate: 0 -6px; rotate: calc(var(--tilt, 0deg) * -0.6); }
+  .album.prints .shot:hover img {
+    transform: none;
+    box-shadow: 0 30px 50px -24px rgba(0, 0, 0, 0.95), 0 22px 70px -34px rgba(244, 170, 23, 0.28);
+  }
   .album.prints .shot:hover .meta { opacity: 1; }
 }

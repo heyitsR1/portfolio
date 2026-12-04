@@ -15,7 +15,14 @@ function kathmandu() {
   const fmt = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Kathmandu', hour: '2-digit', minute: '2-digit', hour12: false
   });
-  const tick = () => { el.textContent = fmt.format(new Date()); };
+  // hours and minutes in their own spans, so the colon between them can keep breathing
+  el.innerHTML = '<span></span><i class="colon">:</i><span></span>';
+  const [hh, mm] = el.querySelectorAll('span');
+  const tick = () => {
+    const [h, m] = fmt.format(new Date()).split(':');
+    if (hh.textContent !== h) hh.textContent = h;
+    if (mm.textContent !== m) mm.textContent = m;
+  };
   tick();
   setInterval(tick, 15000);
 }
@@ -104,7 +111,19 @@ function form() {
       const done = document.createElement('p');
       done.className = 'sent';
       done.innerHTML = `Got it. Thanks, <b>${escapeHtml(who)}</b>. I'll write back.`;
+      // the note goes up: the words warm, sparks lift off it, and it's gone
+      if (window.EMBERS && EMBERS.burst) {
+        const note = f.querySelector('textarea') || f;
+        EMBERS.burst(note.getBoundingClientRect(), 34);
+        setTimeout(() => EMBERS.burst(f.getBoundingClientRect(), 22), 160);
+        f.classList.add('burn');
+        await new Promise(res => setTimeout(res, 850));
+      }
+      // hold the note's space for a moment, then let it close up slowly, so the page doesn't jump
+      const h = f.offsetHeight;
       f.replaceWith(done);
+      done.style.minHeight = h + 'px';
+      setTimeout(() => { done.style.transition = 'min-height 1s cubic-bezier(0.4, 0, 0.2, 1)'; done.style.minHeight = '0px'; }, 1400);
     } catch (err) {
       btn.disabled = false;
       btn.textContent = 'didn\'t send, try again →';

@@ -47,6 +47,15 @@
     g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
     pan(s.connect(f).connect(g), p); s.start(t, R() * 0.9, len + 0.01);
   }
+  // noise through a band that glides from f0 to f1: air moving, paper moving
+  function sweep(t, len, f0, f1, gain, p) {
+    const ac = S.ac, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = noise; f.type = 'bandpass'; f.Q.value = 1.4;
+    f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + len);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + len * 0.45);
+    g.gain.linearRampToValueAtTime(0, t + len);
+    pan(s.connect(f).connect(g), p); s.start(t, R() * 0.6, len + 0.02);
+  }
   const midi = (m) => 440 * Math.pow(2, (m - 69) / 12);
   const SCALE = [74, 76, 78, 81, 83, 86, 88, 90, 93];      // D major pentatonic, D5 up
 
@@ -76,6 +85,24 @@
       tone(f, t, gain || 0.018, 1.1);
       tone(f * 2.76, t, (gain || 0.018) * 0.12, 0.35);           // a glassy overtone
     },
+    // a print lifted off the table: a breath of air going up, a glint as it catches the light
+    lift() {
+      const t = S.ac.currentTime;
+      sweep(t, 0.3, 520, 1900, 0.022, 0);
+      tone(midi(SCALE[4]), t + 0.16, 0.006, 0.6);
+    },
+    // and set back down: the air going the other way, then a soft pat of paper on wood
+    settle() {
+      const t = S.ac.currentTime;
+      sweep(t, 0.26, 1500, 420, 0.017, 0);
+      hiss(t + 0.42, 0.03, 900, 0.03, 0, 'lowpass');
+      hiss(t + 0.425, 0.006, 2600, 0.009, 0);
+    },
+    // flicking to the next print: a dry brush of paper, panned the way it went
+    flick(d) {
+      const t = S.ac.currentTime;
+      sweep(t, 0.09, 2600, 3600, 0.014, (d || 1) * 0.35);
+    },
     // three notes going up
     rise() { [0, 2, 4].forEach((n, k) => setTimeout(() => S.ac && sfx.note(n, 0.016), k * 90)); },
     fall() { [4, 2, 0].forEach((n, k) => setTimeout(() => S.ac && sfx.note(n, 0.012), k * 90)); }
@@ -96,7 +123,23 @@
   function unlock() {
     if (S.unlocked) return;
     try { ensure(); } catch (e) { return; }                     // no audio here; the site works without it
-    S.ac.resume().then(() => { S.unlocked = true; announce(); meterRun(); }, () => {});
+    S.ac.resume().then(woke, () => {});
+  }
+  function woke() {
+    if (S.unlocked) return;
+    S.unlocked = true; announce(); meterRun();
+    try { sessionStorage.setItem('r1-heard', '1'); } catch (e) {}
+  }
+  // moving between pages: Chrome lets a tab that was clicked in carry on playing on the next
+  // same-site page, so the fire comes straight back. Safari waits for the first tap, as before.
+  function pickUp() {
+    try {
+      if (!S.on || S.ac || !sessionStorage.getItem('r1-heard')) return;
+      if (document.getElementById('gate') && !document.documentElement.classList.contains('in')) return;   // the gate starts it
+      if (navigator.getAutoplayPolicy && navigator.getAutoplayPolicy('audiocontext') === 'disallowed') return;
+      ensure();
+      if (S.ac.state === 'running') woke(); else S.ac.resume().then(woke, () => {});
+    } catch (e) {}
   }
   S.wake = () => { unlock(); return S.ac ? S.ac.resume() : Promise.reject(new Error('no audio')); };
   S.setOn = (v) => setOn(v);
@@ -114,7 +157,7 @@
   // just three small bars in the corner: lying flat when it's off, moving with the sound when it's on.
   // no pill, no words; the button itself is a full 44px target around them.
   css.textContent = `
-  .sound{position:fixed;z-index:45;right:max(.6rem,env(safe-area-inset-right));bottom:max(.6rem,env(safe-area-inset-bottom));
+  .sound{view-transition-name:sound;position:fixed;z-index:45;right:max(.6rem,env(safe-area-inset-right));bottom:max(.6rem,env(safe-area-inset-bottom));
     width:44px;height:44px;display:grid;place-items:center;border-radius:50%;
     color:var(--ink-3);opacity:.75;
     touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
@@ -143,6 +186,7 @@
     });
     paint();
     wire();
+    pickUp();
   }
   function paint() {
     if (!btn) return;

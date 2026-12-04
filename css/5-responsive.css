@@ -66,8 +66,8 @@
   .album { --gap: 0.5rem; }
   .album .meta { opacity: 1; transform: none; }
 
-  .lb-prev, .lb-next { width: 2.6rem; height: 2.6rem; }
-  .lb img { max-height: calc(100vh - 11rem); }
+  .lb-prev, .lb-next { width: 2.75rem; height: 2.75rem; }
+  .lb img { max-height: calc(100svh - 11rem); }
 }
 
 /* ---------- wall on phones ---------- */

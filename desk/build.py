@@ -193,10 +193,12 @@ def page(title, desc, active, body, up="", extra_foot="", scripts=()):
   <link rel="stylesheet" href="{up}css/3-animations.css">
   <link rel="stylesheet" href="{up}css/4-components.css">
   <link rel="stylesheet" href="{up}css/5-responsive.css">
+  <link rel="stylesheet" href="{up}css/6-embers.css">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/png" href="{up}assets/favicon_3.png">
 </head>
 
-<body id="top">
+<body id="top" data-embers="quiet">
   <div class="grain" aria-hidden="true"></div>
 
 {nav(active, up)}
@@ -212,8 +214,9 @@ def page(title, desc, active, body, up="", extra_foot="", scripts=()):
     </div>
   </footer>
 
-  <script src="{up}js/fireflies.js"></script>
   <script src="{up}js/sfx.js"></script>
+  <script src="{up}js/embers.js"></script>
+  <script src="{up}js/embers-sound.js"></script>
   <script src="{up}js/script.js"></script>{extra_scripts}
 </body>
 </html>
