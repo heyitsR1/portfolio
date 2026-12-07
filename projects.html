@@ -157,9 +157,9 @@
       <article class="entry reveal" id="invisible-vpn">
         <div>
           <h2>Invisible</h2>
-          <div class="tags">cloud · aws · wireguard</div>
-          <p>built this right after getting my AWS SAA-C03,  i like the architecture i built for it but most of the terraform is written by ai. worked very well as far as i remember</p>
-          <div class="bits">free-tier friendly · fast · easy setup · zero logs</div>
+          <div class="tags">cloud · aws · terraform · wireguard</div>
+          <p>built this right after getting my AWS SAA-C03. one <code>terraform apply</code> spins up an EC2 box running WireGuard. the security group only opens the vpn port, plus SSH from my own IP, and a bash script sets up NAT and hands me the client config. <code>terraform destroy</code> and it's gone, so it costs nothing when i'm not using it.</p>
+          <div class="bits">free-tier friendly · one command up, one command down · zero logs</div>
           <div class="go">
             <a href="https://github.com/heyitsR1/Invisible-byAWS" target="_blank" rel="noopener">github ↗</a>
           </div>
